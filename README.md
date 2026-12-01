@@ -1,10 +1,12 @@
-# TG Police Constable Prelims — CBT practice portal
+# TG PC Free Mocktest
+
+Free CBT mock tests for the Telangana Police Constable prelims.
 
 Free computer-based mock tests for the Telangana Police Constable (PC) Preliminary Written Test.
 
 **Not an official site.** Not affiliated with TGPRB/TSLPRB, Telangana Police or the Government of Telangana. Official information: https://www.tgprb.in
 
-Open: https://venukumar405.github.io/Final-TG-SI-Prep/
+Open: https://venukumar405.github.io/TG-PC-Free-Mocktest/
 
 ## What candidates get
 - **Registration first** — name, 10-digit mobile number and (optional) district before any test can start.

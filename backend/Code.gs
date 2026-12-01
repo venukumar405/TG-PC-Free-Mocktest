@@ -1,5 +1,5 @@
 /**
- * TG Police Constable CBT portal — Google Sheets backend (Google Apps Script).
+ * TG PC Free Mocktest — Google Sheets backend (Google Apps Script).
  * Stores every candidate and every test attempt in this spreadsheet.
  * Setup steps: see SETUP.md in the same folder.
  *
@@ -92,7 +92,7 @@ function doGet(e) {
       if (String(p.key || "") !== ADMIN_KEY) return out_({ ok: false, error: "bad_key" });
       return out_({ ok: true, candidates: rows_("Candidates").map(candidate_), attempts: rows_("Attempts").map(r => attempt_(r, false)) });
     }
-    return out_({ ok: true, service: "TG PC CBT backend" });
+    return out_({ ok: true, service: "TG PC Free Mocktest backend" });
   } catch (err) {
     return out_({ ok: false, error: String(err) });
   }

@@ -3,7 +3,7 @@
 Until this is done, the site still works, but each candidate's name, mobile number and attempts stay only in the browser they used. After this setup, every registration and every submitted test is written to **your** Google Sheet, candidates see their full history on any device, the home screen shows a Full Mock leaderboard, and `admin.html` shows everyone's records with CSV download.
 
 ## 1. Create the sheet
-1. Open https://sheets.new (signed in to your Google account). Name it **TG PC CBT records**.
+1. Open https://sheets.new (signed in to your Google account). Name it **TG PC Free Mocktest records**.
 
 ## 2. Add the script
 1. In the sheet: **Extensions → Apps Script**.
@@ -26,7 +26,7 @@ Until this is done, the site still works, but each candidate's name, mobile numb
 ## 5. Check it
 1. Open the site, register with your name and mobile, take a short sectional test and submit.
 2. The sheet now has two tabs, **Candidates** and **Attempts**, with your row in each.
-3. Open `https://venukumar405.github.io/Final-TG-SI-Prep/admin.html`, type your admin key → all candidates and attempts, searchable and sortable, with **Download candidates (CSV)**, **Download attempts (CSV)** and **Download everything (JSON)**.
+3. Open `https://venukumar405.github.io/TG-PC-Free-Mocktest/admin.html`, type your admin key → all candidates and attempts, searchable and sortable, with **Download candidates (CSV)**, **Download attempts (CSV)** and **Download everything (JSON)**.
 4. You can also download the sheet itself: **File → Download → Microsoft Excel (.xlsx)**.
 
 ## What is stored
