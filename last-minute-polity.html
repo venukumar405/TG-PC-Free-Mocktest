@@ -186,7 +186,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 0 30px}
 <section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Who is the present Governor of Telangana?</summary><p>Shiv Pratap Shukla (since 11 Mar 2026).</p></details><details><summary><b>2.</b> Who is the 53rd Chief Justice of India?</summary><p>Surya Kant (since 24 Nov 2025).</p></details><details><summary><b>3.</b> Who is the 15th Vice-President of India?</summary><p>C.P. Radhakrishnan (elected 9 Sep 2025).</p></details><details><summary><b>4.</b> Who is the first CEC appointed under the 2023 Act?</summary><p>Gyanesh Kumar.</p></details><details><summary><b>5.</b> How many Lok Sabha and Rajya Sabha seats does Telangana have?</summary><p>17 and 7.</p></details><details><summary><b>6.</b> Strength of Telangana Legislative Council?</summary><p>40.</p></details><details><summary><b>7.</b> Who is the first Dalit Speaker of the Telangana Assembly?</summary><p>Gaddam Prasad Kumar.</p></details><details><summary><b>8.</b> Which Article gives special provisions to Telangana?</summary><p>Article 371D (32nd Amendment, 1973).</p></details><details><summary><b>9.</b> When did Telangana get a separate High Court?</summary><p>1 January 2019.</p></details><details><summary><b>10.</b> What does the 130th Amendment Bill propose?</summary><p>Removal of PM/CM/Minister held in custody for 30 consecutive days for serious offences.</p></details><details><summary><b>11.</b> Why did the 131st Amendment Bill fail?</summary><p>It did not get a two-thirds majority (298 vs 352 needed).</p></details><details><summary><b>12.</b> Reference date of Census 2027?</summary><p>00:00 hrs, 1 March 2027.</p></details></div></section></div>
 <footer>50 timeline events · office holders and bills checked Nov 2026. Best of luck for 29 Nov (SI) and 20 Dec (PC).</footer>
 </main>
-<button class="pbtn" title="Save as PDF / print">⬇ PDF / Print</button>
+<a class="pbtn" href="pdf/Last-Minute-Notes-Polity.pdf" download style="text-decoration:none">⬇ Download PDF</a>
 <script>const PH={"pre": "British acts & Constituent Assembly", "amd": "Amendments", "case": "Landmark judgments", "ev": "Key events", "tg": "Telangana / Andhra"};
 const pages=["inm","ref","books"];
 function show(){let h=location.hash.slice(1);if(!pages.includes(h))h="inm";
@@ -203,7 +203,7 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k
 document.getElementById("tlq").oninput=tl;tl();
 document.getElementById("bq").oninput=e=>{const q=e.target.value.trim().toLowerCase();
  document.querySelectorAll(".bk").forEach(s=>{let any=false;s.querySelectorAll("tbody tr").forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.classList.toggle("hide",!ok);if(ok)any=true});s.classList.toggle("hide",!any)})};
-document.querySelector(".pbtn").onclick=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);window.print()};
+
 </script>
 <script src="nav.js"></script>
 </body></html>

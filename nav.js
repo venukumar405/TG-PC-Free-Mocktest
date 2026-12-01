@@ -55,9 +55,17 @@
       ["PC English Mock 2025", "english-mock-2025/", "#334155", "E1"]]],
     ["Revision notes", [
       ["Current Affairs 2026", "last-minute-current-affairs.html", "#be123c", "CA"],
-      ["National Movement", "last-minute-notes.html", "#9a3412", "NM"],
+      ["English", "last-minute-english.html", "#7c3aed", "EN"],
+      ["Arithmetic", "last-minute-arithmetic.html", "#0e7490", "AR"],
+      ["Reasoning", "last-minute-reasoning.html", "#0f766e", "RE"],
+      ["General Science", "last-minute-science.html", "#15803d", "GS"],
+      ["History", "last-minute-history.html", "#9a3412", "HI"],
+      ["National Movement", "last-minute-notes.html", "#b45309", "NM"],
+      ["Geography", "last-minute-geography.html", "#a16207", "GE"],
       ["Polity", "last-minute-polity.html", "#4338ca", "PO"],
-      ["Economy", "last-minute-economy.html", "#15803d", "EC"]]],
+      ["Economy", "last-minute-economy.html", "#047857", "EC"],
+      ["Telangana Movement", "last-minute-telangana.html", "#c2410c", "TM"],
+      ["Download all PDFs (ZIP)", "pdf/TG-PC-All-Revision-Notes.zip", "#1e40af", "⬇"]]],
     ["More", [
       ["Privacy policy", "privacy.html", "#64748b", "PP"],
       ["Admin dashboard", "admin.html", "#64748b", "AD"]]]
@@ -75,8 +83,10 @@
   function goBack() {
     if (hook().back) return hook().back();
     if (!leaving()) return;
-    const sameSite = document.referrer && document.referrer.startsWith(location.origin);
-    if (sameSite && history.length > 1) history.back(); else location.href = ROOT;
+    // leave this page (not just its tabs): go to the page we came from on this site, else Home
+    let ref = null; try { ref = document.referrer ? new URL(document.referrer) : null; } catch (e) {}
+    if (ref && ref.origin === location.origin && ref.pathname !== location.pathname) location.href = ref.href;
+    else location.href = ROOT;
   }
 
   const group = document.createElement("div");

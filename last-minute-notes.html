@@ -193,7 +193,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 0 30px}
 <section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Who wrote Indica?</summary><p>Megasthenes.</p></details><details><summary><b>2.</b> Who wrote Rajatarangini?</summary><p>Kalhana (Kashmir, 12th century).</p></details><details><summary><b>3.</b> Who wrote Amuktamalyada?</summary><p>Krishnadevaraya.</p></details><details><summary><b>4.</b> Who wrote Nritta Ratnavali?</summary><p>Jayapa Senani (Kakatiya commander).</p></details><details><summary><b>5.</b> Who wrote Andhra Maha Bhagavatam?</summary><p>Bammera Pothana.</p></details><details><summary><b>6.</b> Who wrote Kitab-ul-Hind?</summary><p>Al-Biruni.</p></details><details><summary><b>7.</b> Who wrote Gatha Saptashati?</summary><p>Hala, Satavahana king.</p></details><details><summary><b>8.</b> Who wrote Poverty and Un-British Rule in India?</summary><p>Dadabhai Naoroji.</p></details><details><summary><b>9.</b> Who wrote Naa Godava?</summary><p>Kaloji Narayana Rao.</p></details><details><summary><b>10.</b> Who wrote Annihilation of Caste?</summary><p>B.R. Ambedkar (1936).</p></details><details><summary><b>11.</b> Who wrote Harshacharita?</summary><p>Banabhatta.</p></details><details><summary><b>12.</b> Who wrote Viswambhara?</summary><p>C. Narayana Reddy.</p></details></div></section></div>
 <footer>101 timeline events · 45 reformers · 158 authors. Best of luck for 29 Nov (SI) and 20 Dec (PC).</footer>
 </main>
-<button class="pbtn" title="Save as PDF / print">⬇ PDF / Print</button>
+<a class="pbtn" href="pdf/Last-Minute-Notes-National-Movement.pdf" download style="text-decoration:none">⬇ Download PDF</a>
 <script>const PH={"r57": "1857 Revolt and after", "mod": "Moderate phase 1885\u20131905", "ext": "Extremist / Swadeshi 1905\u20131918", "gan": "Gandhian era 1917\u20131934", "fin": "Final phase 1935\u20131947", "rev": "Revolutionaries", "tg": "Telangana / Hyderabad"};
 const pages=["inm","ref","books"];
 function show(){let h=location.hash.slice(1);if(!pages.includes(h))h="inm";
@@ -210,7 +210,7 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k
 document.getElementById("tlq").oninput=tl;tl();
 document.getElementById("bq").oninput=e=>{const q=e.target.value.trim().toLowerCase();
  document.querySelectorAll(".bk").forEach(s=>{let any=false;s.querySelectorAll("tbody tr").forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.classList.toggle("hide",!ok);if(ok)any=true});s.classList.toggle("hide",!any)})};
-document.querySelector(".pbtn").onclick=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);window.print()};
+
 </script>
 <script src="nav.js"></script>
 </body></html>

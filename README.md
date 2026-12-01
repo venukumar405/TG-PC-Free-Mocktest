@@ -21,5 +21,6 @@ Open: https://venukumar405.github.io/TG-PC-Free-Mocktest/
 
 ## Files
 - `index.html` — the portal · `bank.json` — question bank · `config.js` — backend URL and exam date
-- `pc-mock-test-1.html`, `english-mock-2025/` — fixed papers · `last-minute-*.html` — revision notes
+- `pc-mock-test-1.html`, `english-mock-2025/` — fixed papers
+- `last-minute-*.html` — revision notes for all 11 subjects (Current Affairs, English, Arithmetic, Reasoning, General Science, History, National Movement, Geography, Polity, Economy, Telangana Movement); `pdf/` — the same notes as PDFs plus a ZIP of all of them
 - `privacy.html` — what is collected and why

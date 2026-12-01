@@ -83,6 +83,11 @@ input.t:focus{border-color:var(--pri);outline:3px solid #93b4ff66}
 .links a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;font-size:14.5px;color:var(--ink);background:var(--card);font-weight:600}
 .links a:hover{border-color:light-dark(#c9d3e6,#33415f);box-shadow:var(--sh)}
 .links a .chip{width:32px;height:32px;font-size:11px;border-radius:9px}
+.notes{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px}
+.nt{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--card)}
+.nt b{flex:1;font-size:14.5px;line-height:1.3}.nt .chip{width:32px;height:32px;font-size:11px;border-radius:9px}
+.na{display:flex;gap:6px;flex:none}.na a{font-size:13px;font-weight:600;padding:6px 10px;border-radius:8px;border:1px solid var(--line);text-decoration:none;color:var(--prit)}
+.na a:last-child{background:var(--pri);color:#fff;border-color:var(--pri)}
 /* stats */
 .tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 16px}
 .tiles div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
@@ -258,15 +263,13 @@ ol.ins{padding-left:22px;margin:8px 0;color:var(--ink);font-size:14.5px}ol.ins l
       <div id="lb" class="mut">Loading…</div>
     </div>
     <div class="card">
-      <h3>Revision material</h3>
-      <p class="sub">Fixed practice papers and last-minute notes.</p>
+      <h3>Revision notes — all subjects</h3>
+      <p class="sub">Read online or download as PDF to study offline. <a href="pdf/TG-PC-All-Revision-Notes.zip" download><b>Download all 11 PDFs (ZIP)</b></a></p>
+      <div class="notes"><div class="nt"><span class="chip" style="background:#be123c">CA</span><b>Current Affairs 2026</b><span class="na"><a href="last-minute-current-affairs.html">Read</a><a href="pdf/Last-Minute-Notes-Current-Affairs-2026.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#7c3aed">EN</span><b>English</b><span class="na"><a href="last-minute-english.html">Read</a><a href="pdf/Last-Minute-Notes-English.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#0e7490">AR</span><b>Arithmetic</b><span class="na"><a href="last-minute-arithmetic.html">Read</a><a href="pdf/Last-Minute-Notes-Arithmetic.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#0f766e">RE</span><b>Reasoning</b><span class="na"><a href="last-minute-reasoning.html">Read</a><a href="pdf/Last-Minute-Notes-Reasoning.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#15803d">GS</span><b>General Science</b><span class="na"><a href="last-minute-science.html">Read</a><a href="pdf/Last-Minute-Notes-General-Science.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#9a3412">HI</span><b>History (Ancient · Medieval · Modern)</b><span class="na"><a href="last-minute-history.html">Read</a><a href="pdf/Last-Minute-Notes-History.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#b45309">NM</span><b>National Movement</b><span class="na"><a href="last-minute-notes.html">Read</a><a href="pdf/Last-Minute-Notes-National-Movement.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#a16207">GE</span><b>Geography</b><span class="na"><a href="last-minute-geography.html">Read</a><a href="pdf/Last-Minute-Notes-Geography.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#4338ca">PO</span><b>Polity</b><span class="na"><a href="last-minute-polity.html">Read</a><a href="pdf/Last-Minute-Notes-Polity.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#047857">EC</span><b>Economy</b><span class="na"><a href="last-minute-economy.html">Read</a><a href="pdf/Last-Minute-Notes-Economy.pdf" download>PDF</a></span></div><div class="nt"><span class="chip" style="background:#c2410c">TM</span><b>Telangana Movement</b><span class="na"><a href="last-minute-telangana.html">Read</a><a href="pdf/Last-Minute-Notes-Telangana-Movement.pdf" download>PDF</a></span></div></div>
+      <h4 class="sh">Fixed practice papers</h4>
       <div class="links">
         <a href="pc-mock-test-1.html"><span class="chip" style="background:#334155">M1</span>PC Mock Test 1</a>
         <a href="english-mock-2025/"><span class="chip" style="background:#334155">E1</span>PC English Mock 2025</a>
-        <a href="last-minute-current-affairs.html"><span class="chip" style="background:#be123c">CA</span>Current Affairs 2026</a>
-        <a href="last-minute-notes.html"><span class="chip" style="background:#9a3412">NM</span>National Movement</a>
-        <a href="last-minute-polity.html"><span class="chip" style="background:#4338ca">PO</span>Polity</a>
-        <a href="last-minute-economy.html"><span class="chip" style="background:#15803d">EC</span>Economy</a>
       </div>
     </div>
   </section>

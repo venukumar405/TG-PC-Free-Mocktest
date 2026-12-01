@@ -1,6 +1,6 @@
 // Offline cache. Network first so updates show up; cache as fallback when offline.
 // Calls to the Google Apps Script backend are never cached.
-const CACHE = "tgpc-free-v3";
+const CACHE = "tgpc-free-v4";
 const FILES = ["./", "./index.html", "./config.js", "./nav.js", "./bank.json", "./manifest.webmanifest", "./privacy.html",
   "./icons/icon-192.png", "./icons/icon-512.png", "./icons/maskable-512.png", "./icons/apple-touch-icon.png"];
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES))); self.skipWaiting(); });

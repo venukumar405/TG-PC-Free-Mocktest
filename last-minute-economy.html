@@ -189,7 +189,7 @@ footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 0 30px}
 <section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Telangana's GSDP in 2025-26 at current prices?</summary><p>₹17,82,198 crore (growth 10.7%).</p></details><details><summary><b>2.</b> Telangana's per capita income in 2025-26?</summary><p>₹4,18,931 — about 1.9 times India's ₹2,19,575.</p></details><details><summary><b>3.</b> Which district has the highest per capita income?</summary><p>Rangareddy (₹11,29,735).</p></details><details><summary><b>4.</b> Size of Telangana Budget 2026-27?</summary><p>₹3,24,234 crore.</p></details><details><summary><b>5.</b> Who presented the Telangana Budget 2026-27?</summary><p>Dy CM and FM Mallu Bhatti Vikramarka (20 Mar 2026).</p></details><details><summary><b>6.</b> Allocation for Six Guarantees in 2026-27?</summary><p>₹50,713 crore.</p></details><details><summary><b>7.</b> Which guarantee got the highest allocation?</summary><p>Rythu Bharosa — ₹18,000 crore.</p></details><details><summary><b>8.</b> Rythu Bharosa support per acre?</summary><p>₹12,000 a year (₹6,000 per season).</p></details><details><summary><b>9.</b> Expand CURE, PURE, RARE.</summary><p>Core Urban, Peri-Urban, Rural Agri Region Economy.</p></details><details><summary><b>10.</b> Targets of Telangana Rising 2047?</summary><p>$1 trillion by 2034 and $3 trillion by 2047.</p></details><details><summary><b>11.</b> Share of services in Telangana's GSVA?</summary><p>About 68.6% (2025-26).</p></details><details><summary><b>12.</b> Which scheme replaced Dharani?</summary><p>Bhu Bharati (2025).</p></details></div></section></div>
 <footer>49 timeline events · figures checked Nov 2026 (Budget 2026-27, Economic Survey 2025-26, RBI Oct 2026, Telangana SEO 2026). Best of luck for 29 Nov (SI) and 20 Dec (PC).</footer>
 </main>
-<button class="pbtn" title="Save as PDF / print">⬇ PDF / Print</button>
+<a class="pbtn" href="pdf/Last-Minute-Notes-Economy.pdf" download style="text-decoration:none">⬇ Download PDF</a>
 <script>const PH={"plan": "Planning era 1947\u20131990", "lib": "Reforms 1991\u20132013", "now": "2014 \u2013 today", "inst": "Institutions / banking", "tg": "Telangana economy"};
 const pages=["inm","ref","books"];
 function show(){let h=location.hash.slice(1);if(!pages.includes(h))h="inm";
@@ -206,7 +206,7 @@ document.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k
 document.getElementById("tlq").oninput=tl;tl();
 document.getElementById("bq").oninput=e=>{const q=e.target.value.trim().toLowerCase();
  document.querySelectorAll(".bk").forEach(s=>{let any=false;s.querySelectorAll("tbody tr").forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.classList.toggle("hide",!ok);if(ok)any=true});s.classList.toggle("hide",!any)})};
-document.querySelector(".pbtn").onclick=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);window.print()};
+
 </script>
 <script src="nav.js"></script>
 </body></html>

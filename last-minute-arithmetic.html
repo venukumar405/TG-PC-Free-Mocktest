@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Last-Minute Notes — Arithmetic · TG PC Free Mocktest</title>
+<meta name="description" content="Number system, HCF/LCM, percentages, profit and loss, interest, ratio, averages, time and work, speed, clocks, calendars and mensuration — with a worked example for each">
+<link rel="icon" href="icons/icon-192.png">
+<style>
+:root{--ink:#16202f;--mut:#5f6b7d;--bg:#f3f5f9;--card:#fff;--line:#e3e8f0}
+*{box-sizing:border-box}body{margin:0;font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;color:var(--ink);background:var(--bg)}
+body>header{background:linear-gradient(120deg,#0f2350,#1e40af);color:#fff;padding:18px 16px 0}
+header h1{margin:0;font-size:21px}header p{margin:4px 0 12px;color:#c7d4f5;font-size:13px}
+.tabs{display:flex;gap:6px;overflow-x:auto}.tabs a{color:#c7d4f5;text-decoration:none;padding:10px 14px;border-radius:10px 10px 0 0;font-weight:600;white-space:nowrap;font-size:14px}
+.tabs a.on{background:var(--bg);color:var(--ink)}
+main{max-width:1120px;margin:0 auto;padding:14px}
+.page{display:none}.page.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin:0 0 14px;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+.card h3{margin:0 0 10px;font-size:17px}.intro h2{margin:0 0 6px;font-size:20px}
+.hint{color:var(--mut);font-size:13px;margin:4px 0 8px}
+.mmw{overflow-x:auto}.mm{width:100%;min-width:860px;height:auto;display:block}
+.mt{font:700 15px system-ui,sans-serif;fill:#fff}.ml{font:13.5px system-ui,sans-serif;fill:#1e293b}
+.mc{font:800 20px system-ui,sans-serif;fill:#fff;letter-spacing:.5px}.mc2{font:600 14px system-ui,sans-serif;fill:#fbbf24}
+.tlbar{position:sticky;top:54px;background:#fff;padding:6px 0 8px;z-index:2}
+.tlbar input,.bq{width:100%;padding:10px 12px;border:1px solid #cbd5e1;border-radius:10px;font-size:15px;margin-top:6px}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chip{border:1.5px solid var(--c);background:#fff;color:var(--c);border-radius:999px;padding:4px 10px;font-size:12.5px;font-weight:600;cursor:pointer}
+.chip.on{background:var(--c);color:#fff}
+.tl{list-style:none;margin:6px 0 0;padding:0}
+.ev{display:grid;grid-template-columns:118px 22px 1fr;gap:0 8px;position:relative}
+.ev::before{content:"";position:absolute;left:136px;top:0;bottom:0;width:2px;background:#cbd5e1}
+.dt{font-weight:800;color:var(--c);text-align:right;padding:8px 0;font-size:14px}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--c);margin:12px auto 0;position:relative;z-index:1;box-shadow:0 0 0 3px #fff}
+.tx{padding:7px 0 10px;border-bottom:1px dashed var(--line)}.tx b{display:block}.tx span{display:block;color:#334155;font-size:14px}
+.tx em{font-style:normal;font-size:11.5px;color:var(--c);font-weight:700;text-transform:uppercase;letter-spacing:.3px}
+.ev.hide,.bk.hide,tr.hide{display:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+.ph{border-top:5px solid var(--c)}.ph h3{color:var(--c)}.ph ul{margin:0;padding-left:18px}.ph li{margin:5px 0}
+.note{border-left:5px solid #b45309;background:#fffbeb}.note p{margin:0}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}
+th{background:#0f2350;color:#fff;text-align:left;padding:7px 9px;font-weight:600}
+td{padding:7px 9px;border-bottom:1px solid var(--line);vertical-align:top}tr:nth-child(even) td{background:#f8fafc}
+td:first-child{font-weight:600}
+.quiz details{border:1px solid var(--line);border-radius:10px;padding:8px 12px;margin:6px 0;background:#f8fafc}
+.quiz summary{cursor:pointer}.quiz p{margin:6px 0 0;color:#15803d;font-weight:600}
+footer{text-align:center;color:var(--mut);font-size:12.5px;padding:10px 0 30px}
+.pbtn{position:fixed;right:14px;bottom:14px;background:#1e40af;color:#fff;border:0;border-radius:999px;padding:11px 16px;font-weight:700;box-shadow:0 4px 14px rgba(0,0,0,.25);cursor:pointer;text-decoration:none;font-size:14.5px}
+@media(max-width:760px){
+ .grid2{grid-template-columns:1fr}
+ .ev{grid-template-columns:78px 18px 1fr}.ev::before{left:92px}.dt{font-size:12.5px}
+ .tlbar{position:static}.chip{font-size:11.5px;padding:3px 8px}table{font-size:13.5px}
+}
+@media print{
+ .tabs,.pbtn,.tlbar,.hint,.bq{display:none!important}
+ body{background:#fff;font-size:12px}body>header{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+ .page{display:block!important;break-before:page}.page:first-of-type{break-before:auto}
+ .card{break-inside:auto;border:1px solid #ccc;box-shadow:none}.ev,tr,details{break-inside:avoid}
+ .mm{min-width:0}.mmw{overflow:visible}.grid2{grid-template-columns:1fr}
+ details{display:block}details>p{display:block}
+ .tx{padding:3px 0 5px}.tx span{font-size:11.5px}.dt{padding:3px 0;font-size:12px}.dot{margin-top:6px}
+ td{padding:4px 7px}table{font-size:11.5px}
+ *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style></head><body>
+<header><h1>Last-Minute Notes — Arithmetic — formulas and shortcuts</h1>
+<p>Number system, HCF/LCM, percentages, profit and loss, interest, ratio, averages, time and work, speed, clocks, calendars and mensuration — with a worked example for each</p>
+<nav class="tabs"><a href="#t0">1 · Numbers</a><a href="#t1">2 · Percent, P&L, interest</a><a href="#t2">3 · Ratio, work, speed</a><a href="#t3">4 · Clock, calendar, mensuration</a></nav></header>
+<main><div class="page" id="t0"><section class="card intro"><h2>Number system, HCF/LCM, powers</h2><p>Learn the divisibility rules and unit-digit cycles — they save a minute per question.</p><input class="bq" type="search" placeholder="Search this tab — e.g. divisible, unit digit, LCM"></section>
+<section class="card"><h3>Mind map</h3><p class="hint">On a phone, swipe sideways to see the whole map.</p><div class="mmw"><svg viewBox="0 0 1100 820" class="mm" role="img" aria-label="Mind map: ARITHMETIC SHORTCUTS">
+<path d="M550,410 Q353.0,410 156.0,91.0" stroke="#1d4ed8" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q550.0,410 550.0,79.0" stroke="#0e7490" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q747.0,410 944.0,91.0" stroke="#15803d" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q753.0,410 956.0,410.0" stroke="#c2410c" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q747.0,410 944.0,729.0" stroke="#7c3aed" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q550.0,410 550.0,741.0" stroke="#be123c" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q353.0,410 156.0,729.0" stroke="#b45309" stroke-width="3" fill="none" opacity=".55"/>
+<path d="M550,410 Q347.0,410 144.0,410.0" stroke="#334155" stroke-width="3" fill="none" opacity=".55"/>
+<rect x="30" y="30" width="252" height="122" rx="14" fill="#fff" stroke="#1d4ed8" stroke-width="2.5"/>
+<rect x="30" y="30" width="252" height="32" rx="14" fill="#1d4ed8"/><rect x="30" y="48" width="252" height="14" fill="#1d4ed8"/>
+<text x="156.0" y="52" text-anchor="middle" class="mt">Numbers</text>
+<text x="44" y="82" class="ml"><tspan fill="#1d4ed8">●</tspan> Divisibility rules</text>
+<text x="44" y="101" class="ml"><tspan fill="#1d4ed8">●</tspan> Unit-digit cycles</text>
+<text x="44" y="120" class="ml"><tspan fill="#1d4ed8">●</tspan> Sum 1..n = n(n+1)/2</text>
+<text x="44" y="139" class="ml"><tspan fill="#1d4ed8">●</tspan> Remainder theorem</text>
+<rect x="424" y="18" width="252" height="122" rx="14" fill="#fff" stroke="#0e7490" stroke-width="2.5"/>
+<rect x="424" y="18" width="252" height="32" rx="14" fill="#0e7490"/><rect x="424" y="36" width="252" height="14" fill="#0e7490"/>
+<text x="550.0" y="40" text-anchor="middle" class="mt">HCF / LCM</text>
+<text x="438" y="70" class="ml"><tspan fill="#0e7490">●</tspan> HCF × LCM = a × b</text>
+<text x="438" y="89" class="ml"><tspan fill="#0e7490">●</tspan> Bells, ropes, tiles</text>
+<text x="438" y="108" class="ml"><tspan fill="#0e7490">●</tspan> Same remainder: HCF of diffs</text>
+<text x="438" y="127" class="ml"><tspan fill="#0e7490">●</tspan> Fractions: HCF/LCM rules</text>
+<rect x="818" y="30" width="252" height="122" rx="14" fill="#fff" stroke="#15803d" stroke-width="2.5"/>
+<rect x="818" y="30" width="252" height="32" rx="14" fill="#15803d"/><rect x="818" y="48" width="252" height="14" fill="#15803d"/>
+<text x="944.0" y="52" text-anchor="middle" class="mt">Percentage</text>
+<text x="832" y="82" class="ml"><tspan fill="#15803d">●</tspan> Successive a, b: a+b+ab/100</text>
+<text x="832" y="101" class="ml"><tspan fill="#15803d">●</tspan> Price↑r% → use↓r/(100+r)</text>
+<text x="832" y="120" class="ml"><tspan fill="#15803d">●</tspan> Population growth</text>
+<text x="832" y="139" class="ml"><tspan fill="#15803d">●</tspan> Election margin</text>
+<rect x="830" y="349" width="252" height="122" rx="14" fill="#fff" stroke="#c2410c" stroke-width="2.5"/>
+<rect x="830" y="349" width="252" height="32" rx="14" fill="#c2410c"/><rect x="830" y="367" width="252" height="14" fill="#c2410c"/>
+<text x="956.0" y="371" text-anchor="middle" class="mt">Profit &amp; loss</text>
+<text x="844" y="401" class="ml"><tspan fill="#c2410c">●</tspan> P% on CP</text>
+<text x="844" y="420" class="ml"><tspan fill="#c2410c">●</tspan> Discount on MP</text>
+<text x="844" y="439" class="ml"><tspan fill="#c2410c">●</tspan> Two items same SP ±r%</text>
+<text x="844" y="458" class="ml"><tspan fill="#c2410c">●</tspan> False weights</text>
+<rect x="818" y="668" width="252" height="122" rx="14" fill="#fff" stroke="#7c3aed" stroke-width="2.5"/>
+<rect x="818" y="668" width="252" height="32" rx="14" fill="#7c3aed"/><rect x="818" y="686" width="252" height="14" fill="#7c3aed"/>
+<text x="944.0" y="690" text-anchor="middle" class="mt">Interest</text>
+<text x="832" y="720" class="ml"><tspan fill="#7c3aed">●</tspan> SI = PRT/100</text>
+<text x="832" y="739" class="ml"><tspan fill="#7c3aed">●</tspan> CI = P(1+R/100)ⁿ − P</text>
+<text x="832" y="758" class="ml"><tspan fill="#7c3aed">●</tspan> CI − SI (2 y) = P(R/100)²</text>
+<text x="832" y="777" class="ml"><tspan fill="#7c3aed">●</tspan> Doubling time</text>
+<rect x="424" y="680" width="252" height="122" rx="14" fill="#fff" stroke="#be123c" stroke-width="2.5"/>
+<rect x="424" y="680" width="252" height="32" rx="14" fill="#be123c"/><rect x="424" y="698" width="252" height="14" fill="#be123c"/>
+<text x="550.0" y="702" text-anchor="middle" class="mt">Ratio &amp; mixture</text>
+<text x="438" y="732" class="ml"><tspan fill="#be123c">●</tspan> Partnership = capital × time</text>
+<text x="438" y="751" class="ml"><tspan fill="#be123c">●</tspan> Alligation rule</text>
+<text x="438" y="770" class="ml"><tspan fill="#be123c">●</tspan> Replacement formula</text>
+<text x="438" y="789" class="ml"><tspan fill="#be123c">●</tspan> Ages</text>
+<rect x="30" y="668" width="252" height="122" rx="14" fill="#fff" stroke="#b45309" stroke-width="2.5"/>
+<rect x="30" y="668" width="252" height="32" rx="14" fill="#b45309"/><rect x="30" y="686" width="252" height="14" fill="#b45309"/>
+<text x="156.0" y="690" text-anchor="middle" class="mt">Time &amp; work</text>
+<text x="44" y="720" class="ml"><tspan fill="#b45309">●</tspan> LCM (total work) method</text>
+<text x="44" y="739" class="ml"><tspan fill="#b45309">●</tspan> Pipes: inlet + / outlet −</text>
+<text x="44" y="758" class="ml"><tspan fill="#b45309">●</tspan> Efficiency ratios</text>
+<text x="44" y="777" class="ml"><tspan fill="#b45309">●</tspan> Wages ∝ work</text>
+<rect x="18" y="349" width="252" height="122" rx="14" fill="#fff" stroke="#334155" stroke-width="2.5"/>
+<rect x="18" y="349" width="252" height="32" rx="14" fill="#334155"/><rect x="18" y="367" width="252" height="14" fill="#334155"/>
+<text x="144.0" y="371" text-anchor="middle" class="mt">Speed &amp; distance</text>
+<text x="32" y="401" class="ml"><tspan fill="#334155">●</tspan> km/h × 5/18 = m/s</text>
+<text x="32" y="420" class="ml"><tspan fill="#334155">●</tspan> Train: add lengths</text>
+<text x="32" y="439" class="ml"><tspan fill="#334155">●</tspan> Avg speed 2xy/(x+y)</text>
+<text x="32" y="458" class="ml"><tspan fill="#334155">●</tspan> Boats: (D−U)/2 stream</text>
+<ellipse cx="550" cy="410" rx="165" ry="66" fill="#0f2350"/>
+<text x="550" y="402" text-anchor="middle" class="mc">ARITHMETIC</text>
+<text x="550" y="426" text-anchor="middle" class="mc">SHORTCUTS</text>
+<text x="550" y="450" text-anchor="middle" class="mc2">TG PC Prelims · 2026</text></svg></div></section>
+<section class="card bk ph" style="--c:#1d4ed8"><h3>Divisibility rules</h3><div class="tw"><table class="bt"><thead><tr><th>Divisor</th><th>Rule</th><th>Example</th></tr></thead><tbody><tr><td>2, 5, 10</td><td>Last digit even / 0 or 5 / 0</td><td>—</td></tr><tr><td>3, 9</td><td>Sum of digits divisible by 3 / 9</td><td>6,72,184 → 28 → not by 3</td></tr><tr><td>4</td><td>Last two digits divisible by 4</td><td>3,716 → 16 ✓</td></tr><tr><td>8</td><td>Last three digits divisible by 8</td><td>5,128 → 128 ✓</td></tr><tr><td>11</td><td>(Sum of odd places) − (sum of even places) = 0 or multiple of 11</td><td>2,728 → (2+2)−(7+8) = −11 ✓</td></tr><tr><td>6</td><td>Divisible by 2 and 3</td><td>—</td></tr><tr><td>12</td><td>Divisible by 3 and 4</td><td>—</td></tr><tr><td>7</td><td>Double the last digit, subtract from the rest; repeat</td><td>343 → 34 − 6 = 28 ✓</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#0e7490"><h3>Number facts</h3><div class="tw"><table class="bt"><thead><tr><th>Topic</th><th>Formula / shortcut</th><th>Example</th></tr></thead><tbody><tr><td>Sum of first n natural numbers</td><td>n(n+1)/2</td><td>1 to 50 = 1,275</td></tr><tr><td>Sum of first n odd numbers</td><td>n²</td><td>1+3+…+19 (10 terms) = 100</td></tr><tr><td>Sum of squares</td><td>n(n+1)(2n+1)/6</td><td>1²+…+10² = 385</td></tr><tr><td>Number of factors</td><td>N = aᵖ bᑫ → (p+1)(q+1)</td><td>72 = 2³·3² → 4 × 3 = 12</td></tr><tr><td>Unit digit cycles</td><td>2: 2,4,8,6 · 3: 3,9,7,1 · 7: 7,9,3,1 · 8: 8,4,2,6 (cycle 4)</td><td>7¹⁵⁴: 154 ÷ 4 rem 2 → 9</td></tr><tr><td>Remainder trick</td><td>(a × b) mod n = (a mod n × b mod n) mod n</td><td>N = 108k + 85 → 3N mod 12 = 255 mod 12 = 3</td></tr><tr><td>Recurring decimals</td><td>0.ā = a/9 · 0.ab‾ = ab/99 · 0.2999… = 0.3</td><td>0.454545… = 45/99 = 5/11</td></tr><tr><td>HCF × LCM</td><td>Product of two numbers</td><td>HCF 13, LCM 364, one 52 → other = 91</td></tr><tr><td>Same remainder</td><td>HCF of the differences</td><td>119, 144, 494 → HCF(25, 350) = 25</td></tr><tr><td>LCM with remainders</td><td>If remainder r is the same: LCM + r; if (divisor − remainder) is the same d: LCM − d</td><td>÷ 18, 15, 25 leaves 15, 12, 22 → LCM 450 − 3 = 447</td></tr><tr><td>HCF / LCM of fractions</td><td>HCF = HCF(num)/LCM(den); LCM = LCM(num)/HCF(den)</td><td>—</td></tr></tbody></table></div></section>
+<section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Number of factors of 360?</summary><p>360 = 2³·3²·5 → 4·3·2 = 24.</p></details><details><summary><b>2.</b> Unit digit of 3⁶⁵?</summary><p>65 mod 4 = 1 → 3.</p></details><details><summary><b>3.</b> Sum of 1 to 100?</summary><p>5,050.</p></details><details><summary><b>4.</b> 0.3̄ as a fraction?</summary><p>1/3.</p></details></div></section></div><div class="page" id="t1"><section class="card intro"><h2>Percentage, profit and loss, simple and compound interest</h2><p>Most of the 30 arithmetic questions come from here. Learn the fraction–percent table by heart.</p><input class="bq" type="search" placeholder="Search this tab — e.g. discount, CI, successive"></section>
+<section class="card bk ph" style="--c:#15803d"><h3>Fraction ↔ percent</h3><div class="tw"><table class="bt"><thead><tr><th>Fraction</th><th>%</th><th>Fraction</th><th>%</th></tr></thead><tbody><tr><td>1/2</td><td>50</td><td>1/9</td><td>11 1/9</td></tr><tr><td>1/3</td><td>33 1/3</td><td>1/11</td><td>9 1/11</td></tr><tr><td>1/4</td><td>25</td><td>1/12</td><td>8 1/3</td></tr><tr><td>1/5</td><td>20</td><td>1/16</td><td>6 1/4</td></tr><tr><td>1/6</td><td>16 2/3</td><td>1/20</td><td>5</td></tr><tr><td>1/7</td><td>14 2/7</td><td>3/8</td><td>37 1/2</td></tr><tr><td>1/8</td><td>12 1/2</td><td>5/8</td><td>62 1/2</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#1d4ed8"><h3>Percentage</h3><div class="tw"><table class="bt"><thead><tr><th>Situation</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Successive change a% and b%</td><td>a + b + ab/100</td><td>+5% then −5% → −0.25%</td></tr><tr><td>Price rises r%, keep expense same</td><td>Reduce use by r/(100+r) × 100%</td><td>r = 10 → 9 1/11%</td></tr><tr><td>Population growth</td><td>P(1 + r/100)ⁿ</td><td>20,000 → +20%, +10% → 26,400</td></tr><tr><td>Election, two candidates</td><td>Margin = (winner% − loser%) of total</td><td>62% wins by 480 → 24% = 480 → 2,000</td></tr><tr><td>A is x% more than B</td><td>B is x/(100+x) × 100% less than A</td><td>25% more → 20% less</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#c2410c"><h3>Profit, loss and discount</h3><div class="tw"><table class="bt"><thead><tr><th>Situation</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Profit %</td><td>(SP − CP)/CP × 100</td><td>CP 1,980, SP 2,475 → 25%</td></tr><tr><td>Two items at the same SP, +r% and −r%</td><td>Always a loss of r²/100 %</td><td>±30% → 9% loss</td></tr><tr><td>SP of x items = CP of y items</td><td>Gain % = (y − x)/x × 100</td><td>12 = 16 → 33 1/3%</td></tr><tr><td>Successive discounts a%, b%</td><td>Net = a + b − ab/100</td><td>30%, 15% → 40.5%</td></tr><tr><td>False weight</td><td>Gain % = error/(true − error) × 100</td><td>900 g for 1 kg → 11 1/9%</td></tr><tr><td>Profit = loss case</td><td>CP = (SP₁ + SP₂)/2</td><td>3,690 and 2,410 → CP 3,050</td></tr><tr><td>Chain (manufacturer → retailer)</td><td>CP × (1+a)(1+b)(1+c) = final price</td><td>50%, 20%, 5% on 3,500 → 6,615</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#7c3aed"><h3>Simple and compound interest</h3><div class="tw"><table class="bt"><thead><tr><th>Item</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Simple interest</td><td>SI = P × R × T / 100</td><td>15,000 at 10% for 4 y → 6,000</td></tr><tr><td>Amount (CI)</td><td>A = P(1 + R/100)ⁿ</td><td>2,000 at 10% for 3 y → CI 662</td></tr><tr><td>CI − SI for 2 years</td><td>P(R/100)²</td><td>15,000 at 10% → 150</td></tr><tr><td>CI − SI for 3 years</td><td>P(R/100)²(3 + R/100)</td><td>15,000 at 10% → 465</td></tr><tr><td>Rate from two amounts (CI)</td><td>R = (A₂ − A₁)/A₁ × 100</td><td>4,200 → 4,410 → 5%</td></tr><tr><td>SI from two amounts</td><td>Interest per year = difference/years gap</td><td>6,042 (3 y), 6,498 (7 y) → 114/y → P 5,700</td></tr><tr><td>Doubles in n years (SI)</td><td>R = 100/n</td><td>Doubles in 8 y → 12.5%</td></tr><tr><td>Rule of 72 (CI)</td><td>Doubling time ≈ 72/R</td><td>R = 8% → about 9 years</td></tr></tbody></table></div></section>
+<section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Successive discounts of 20% and 10%?</summary><p>28%.</p></details><details><summary><b>2.</b> CI − SI on ₹10,000 at 10% for 2 years?</summary><p>₹100.</p></details><details><summary><b>3.</b> Gain % if SP of 10 = CP of 12?</summary><p>20%.</p></details><details><summary><b>4.</b> Price up 25%; cut consumption by?</summary><p>20%.</p></details></div></section></div><div class="page" id="t2"><section class="card intro"><h2>Ratio, averages, time and work, speed and distance</h2><p>Use the LCM method for work and the relative-speed idea for trains — fewer fractions, fewer mistakes.</p><input class="bq" type="search" placeholder="Search this tab — e.g. pipes, train, alligation"></section>
+<section class="card bk ph" style="--c:#be123c"><h3>Ratio, mixture, averages</h3><div class="tw"><table class="bt"><thead><tr><th>Topic</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Combine A:B and B:C</td><td>Make B equal</td><td>2:9 and 7:4 → 14:63:36</td></tr><tr><td>Partnership</td><td>Profit ∝ capital × time</td><td>15,000×12 : 35,000×6 = 6 : 7</td></tr><tr><td>Alligation</td><td>Cheaper : dearer = (D − M) : (M − C)</td><td>78, 158, mean 94 → 64 : 16 = 4 : 1</td></tr><tr><td>Replacement (milk taken out n times)</td><td>Left = V(1 − x/V)ⁿ</td><td>20 L, 4 L twice → 12.8 L</td></tr><tr><td>Average after replacement</td><td>New = old ± (n × change)</td><td>24 people, +3 kg, 69 kg out → 141 kg in</td></tr><tr><td>Corrected mean</td><td>Mean ± (correct − wrong)/n</td><td>40 obs, 78 read for 21 → −57/40</td></tr><tr><td>Average speed (equal distances)</td><td>2xy/(x + y)</td><td>48 and 24 → 32 km/h</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#b45309"><h3>Time and work, pipes</h3><div class="tw"><table class="bt"><thead><tr><th>Topic</th><th>Method</th><th>Example</th></tr></thead><tbody><tr><td>Together</td><td>Total work = LCM of days; add per-day work</td><td>10 and 15 days → 30 units, 3 + 2 = 5/day → 6 days</td></tr><tr><td>One leaves</td><td>Work done together first, rest by the other</td><td>8 and 12 days, 4 days together, A leaves → B needs 2 more</td></tr><tr><td>Efficiency</td><td>Time is in the inverse ratio of efficiency</td><td>A 33 1/3% more efficient → efficiency 4 : 3, time 3 : 4; together 56 days → A alone 98 days</td></tr><tr><td>Men–days–hours</td><td>M₁D₁H₁ = M₂D₂H₂ (same work)</td><td>11×30×6 = 22×D×10 → 9 days</td></tr><tr><td>Pipes</td><td>Inlet +, outlet −; total = LCM</td><td>3 h, 14 h fill, 14 h empty → 3 h</td></tr><tr><td>Wages</td><td>Share ∝ work done</td><td>15 and 10 days → 2 : 3</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#334155"><h3>Speed, trains, boats, races</h3><div class="tw"><table class="bt"><thead><tr><th>Topic</th><th>Formula</th><th>Example</th></tr></thead><tbody><tr><td>Unit change</td><td>km/h × 5/18 = m/s; m/s × 18/5 = km/h</td><td>36 km/h = 10 m/s</td></tr><tr><td>Train crossing a pole / man</td><td>Time = train length / speed</td><td>—</td></tr><tr><td>Train crossing a platform</td><td>Time = (train + platform)/speed</td><td>220 + 30 m at 10 m/s → 25 s</td></tr><tr><td>Two trains, same direction</td><td>Relative speed = difference</td><td>180 + 110 m, 72 − 54 km/h → 58 s</td></tr><tr><td>Two trains, opposite direction</td><td>Relative speed = sum</td><td>—</td></tr><tr><td>Boats</td><td>Boat = (D + U)/2; stream = (D − U)/2</td><td>23 and 15 → stream 4 km/h</td></tr><tr><td>Late / early</td><td>New speed a/b of usual → usual time = late × a/(b − a)</td><td>4/5 speed, 8 min late → 32 min</td></tr><tr><td>Races</td><td>Chain the ratios</td><td>A beats B by 100 m, B beats C by 120 m (1 km) → A beats C by 208 m</td></tr></tbody></table></div></section>
+<section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> A does a work in 12 days, B in 24. Together?</summary><p>8 days.</p></details><details><summary><b>2.</b> Average speed for 60 and 40 km/h over equal distances?</summary><p>48 km/h.</p></details><details><summary><b>3.</b> 54 km/h in m/s?</summary><p>15 m/s.</p></details><details><summary><b>4.</b> Stream speed if downstream 20, upstream 12?</summary><p>4 km/h.</p></details></div></section></div><div class="page" id="t3"><section class="card intro"><h2>Clocks, calendars, geometry and mensuration</h2><p>Angle and day calculations are pure formula questions — free marks if you know them.</p><input class="bq" type="search" placeholder="Search this tab — e.g. angle, leap year, cone"></section>
+<div class="grid2"><section class="card bk ph" style="--c:#1d4ed8"><h3>Clocks</h3><div class="tw"><table class="bt"><thead><tr><th>Item</th><th>Formula / fact</th></tr></thead><tbody><tr><td>Angle between hands</td><td>|30H − 11M/2|</td></tr><tr><td>Hands coincide</td><td>22 times a day</td></tr><tr><td>Hands at right angles</td><td>44 times a day</td></tr><tr><td>Hands opposite (straight line)</td><td>22 times a day</td></tr><tr><td>Mirror image time</td><td>11:60 − shown time (for 1–11 o'clock)</td></tr><tr><td>Example</td><td>1:15 → |30 − 82.5| = 52.5°</td></tr></tbody></table></div></section><section class="card bk ph" style="--c:#0e7490"><h3>Calendars</h3><div class="tw"><table class="bt"><thead><tr><th>Item</th><th>Fact</th></tr></thead><tbody><tr><td>Odd days</td><td>Normal year 1, leap year 2</td></tr><tr><td>Leap year</td><td>Divisible by 4; century years only if divisible by 400</td></tr><tr><td>100 years</td><td>5 odd days; 200 → 3; 300 → 1; 400 → 0</td></tr><tr><td>Same calendar</td><td>Normal year repeats after 6 or 11 years; leap year after 28 years</td></tr><tr><td>Example</td><td>5 Sep 2025 Friday → 16 Oct 2025 is 41 days later → Thursday</td></tr></tbody></table></div></section></div>
+<section class="card bk ph" style="--c:#15803d"><h3>Mensuration</h3><div class="tw"><table class="bt"><thead><tr><th>Shape</th><th>Area / volume</th><th>Surface</th></tr></thead><tbody><tr><td>Rectangle</td><td>l × b</td><td>Perimeter 2(l + b)</td></tr><tr><td>Square</td><td>a² = d²/2</td><td>Perimeter 4a</td></tr><tr><td>Triangle</td><td>½ b h; Heron √(s(s−a)(s−b)(s−c))</td><td>Equilateral: (√3/4) a²</td></tr><tr><td>Circle</td><td>πr²</td><td>Circumference 2πr</td></tr><tr><td>Cube</td><td>a³</td><td>6a²</td></tr><tr><td>Cuboid</td><td>l b h</td><td>2(lb + bh + hl)</td></tr><tr><td>Cylinder</td><td>πr²h</td><td>Curved 2πrh; total 2πr(r + h)</td></tr><tr><td>Cone</td><td>⅓ πr²h</td><td>Curved πrl, l = √(r² + h²)</td></tr><tr><td>Sphere</td><td>4/3 πr³</td><td>4πr²</td></tr><tr><td>Hemisphere</td><td>2/3 πr³</td><td>Total 3πr²</td></tr></tbody></table></div></section>
+<section class="card bk ph" style="--c:#c2410c"><h3>Geometry facts</h3><div class="tw"><table class="bt"><thead><tr><th>Fact</th><th>Value</th></tr></thead><tbody><tr><td>Exterior angle of a triangle</td><td>= sum of the two interior opposite angles</td></tr><tr><td>Interior angle of a regular n-gon</td><td>(n − 2) × 180 / n</td></tr><tr><td>Exterior angle of a regular n-gon</td><td>360 / n (156° interior → 24° exterior → 15 sides)</td></tr><tr><td>Pythagorean triples</td><td>3-4-5, 5-12-13, 8-15-17, 7-24-25, 20-21-29</td></tr><tr><td>Distance between two points</td><td>√((x₂−x₁)² + (y₂−y₁)²)</td></tr><tr><td>Area of triangle from vertices</td><td>½|x₁(y₂−y₃) + x₂(y₃−y₁) + x₃(y₁−y₂)|</td></tr><tr><td>% change in area if each side +x%</td><td>2x + x²/100 (40% → 96%)</td></tr></tbody></table></div></section>
+<section class="card"><h3>Rapid self-check — tap to see the answer</h3><div class="quiz"><details><summary><b>1.</b> Angle between the hands at 3:40?</summary><p>|90 − 220| = 130°.</p></details><details><summary><b>2.</b> Is 2100 a leap year?</summary><p>No.</p></details><details><summary><b>3.</b> Volume of a cone r = 7, h = 12 (π = 22/7)?</summary><p>616 cm³.</p></details><details><summary><b>4.</b> Sides of a polygon with exterior angle 24°?</summary><p>15.</p></details></div></section></div>
+<footer>Each formula has a short example in the style of TGSLPRB questions · TG PC Free Mocktest — free revision notes for the Telangana Police Constable prelims.</footer>
+</main>
+<a class="pbtn" href="pdf/Last-Minute-Notes-Arithmetic.pdf" download>⬇ Download PDF</a>
+<script>
+const pages=[...document.querySelectorAll(".page")].map(p=>p.id);
+function show(){let h=location.hash.slice(1);if(!pages.includes(h))h=pages[0];
+ pages.forEach(p=>{document.getElementById(p).classList.toggle("on",p===h);const a=document.querySelector('.tabs a[href="#'+p+'"]');if(a)a.classList.toggle("on",p===h)});window.scrollTo(0,0)}
+addEventListener("hashchange",show);show();
+document.querySelectorAll(".tlc").forEach(box=>{const all=JSON.parse(box.dataset.ph),on=new Set(all),q=box.querySelector(".tlq");
+ const run=()=>{const s=q.value.trim().toLowerCase();let n=0;box.querySelectorAll(".ev").forEach(e=>{const ok=on.has(e.dataset.k)&&(!s||e.textContent.toLowerCase().includes(s));e.classList.toggle("hide",!ok);if(ok)n++});box.querySelector(".tlcnt").textContent=n+" events shown"};
+ box.querySelectorAll(".chip").forEach(c=>c.onclick=()=>{const k=c.dataset.k;if(on.size===all.length){on.clear();on.add(k)}else if(on.has(k)){on.delete(k);if(!on.size)all.forEach(x=>on.add(x))}else on.add(k);
+  box.querySelectorAll(".chip").forEach(x=>x.classList.toggle("on",on.has(x.dataset.k)));run()});q.oninput=run;run()});
+document.querySelectorAll(".bq").forEach(inp=>inp.oninput=()=>{const s=inp.value.trim().toLowerCase(),pg=inp.closest(".page");
+ pg.querySelectorAll(".bk").forEach(b=>{let any=false;const rows=b.querySelectorAll("tbody tr, li");rows.forEach(r=>{const ok=!s||r.textContent.toLowerCase().includes(s);r.classList.toggle("hide",!ok);if(ok)any=true});b.classList.toggle("hide",!any)})});
+</script>
+<script src="nav.js"></script>
+</body></html>

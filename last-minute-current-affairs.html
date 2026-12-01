@@ -127,7 +127,7 @@ header{background:linear-gradient(120deg,#0f172a,#7c2d12)}
 </div>
 <footer>Facts checked up to 27 Nov 2026 · 42 topics · 79 questions. Best of luck for 29 Nov (SI) and 20 Dec (PC).</footer>
 </main>
-<button class="pbtn" title="Save as PDF / print">⬇ PDF / Print</button>
+<a class="pbtn" href="pdf/Last-Minute-Notes-Current-Affairs-2026.pdf" download style="text-decoration:none">⬇ Download PDF</a>
 <script>
 const pages=["topics","rev","qb"];
 function show(){let h=location.hash.slice(1);if(!pages.includes(h))h="topics";
@@ -148,7 +148,7 @@ document.querySelectorAll(".qq").forEach(card=>card.querySelectorAll(".op").forE
  if(card.classList.contains("done"))return;card.classList.add("done");A++;
  if(b.dataset.j===card.dataset.a)C++;else b.classList.add("bad");sc()}));
 document.getElementById("rs").onclick=()=>{A=0;C=0;sc();document.querySelectorAll(".qq").forEach(c=>{c.classList.remove("done");c.querySelectorAll(".bad").forEach(b=>b.classList.remove("bad"))})};
-document.querySelector(".pbtn").onclick=()=>window.print();
+
 </script>
 <script src="nav.js"></script>
 </body></html>
