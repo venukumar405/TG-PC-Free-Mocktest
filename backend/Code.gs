@@ -20,7 +20,11 @@ const HEAD = {
 };
 const SECS = ["English", "Arithmetic", "Reasoning", "General Science", "Current Affairs", "History", "Geography", "Polity", "Economy", "Telangana Movement"];
 
-function book_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+// ID of the Google Sheet that stores the records (the long code in the sheet's URL).
+// Leave empty if this script was created from the sheet itself (Extensions → Apps Script).
+const SHEET_ID = "";
+
+function book_() { return SHEET_ID ? SpreadsheetApp.openById(SHEET_ID) : SpreadsheetApp.getActiveSpreadsheet(); }
 function sheet_(name) {
   const ss = book_();
   let s = ss.getSheetByName(name);
