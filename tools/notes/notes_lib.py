@@ -156,7 +156,7 @@ def build(spec, out_path, pdf_name):
 </main>
 <a class="pbtn" href="pdf/{pdf_name}" download>⬇ Download PDF</a>
 <script>{JS}</script>
-<script src="nav.js"></script>
+<script src="nav.js?v=5"></script>
 </body></html>"""
     open(out_path, "w").write(doc)
     return len(doc)

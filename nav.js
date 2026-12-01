@@ -30,6 +30,9 @@
 .pcn-dl a{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:10px;color:#16202f;text-decoration:none}
 .pcn-dl a:hover{background:#eef2f9}
 .pcn-dl a.cur{background:#e6edfb;color:#1e40af;font-weight:600}
+.pcn-row{display:flex;align-items:center;gap:4px}.pcn-row>a:first-child{flex:1}
+.pcn-dl a.pcn-pdf{flex:none;padding:5px 9px;border-radius:8px;font-size:12px;font-weight:700;background:#1e40af;color:#fff}
+.pcn-dl a.pcn-pdf:hover{background:#1b3a9e}
 .pcn-dl a i{width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 11px/1 system-ui;color:#fff;flex:none;font-style:normal}
 @media (prefers-color-scheme:dark){.pcn-dr{background:#121a2b;color:#e5e9f2}.pcn-dl a{color:#e5e9f2}.pcn-dl a:hover{background:#1c2740}.pcn-dl a.cur{background:#1d2d55;color:#a9c1ff}}
 @media (max-width:560px){.pcn button span{display:none}.pcn button{padding:6px 9px}}
@@ -54,17 +57,17 @@
       ["PC Mock Test 1", "pc-mock-test-1.html", "#334155", "M1"],
       ["PC English Mock 2025", "english-mock-2025/", "#334155", "E1"]]],
     ["Revision notes", [
-      ["Current Affairs 2026", "last-minute-current-affairs.html", "#be123c", "CA"],
-      ["English", "last-minute-english.html", "#7c3aed", "EN"],
-      ["Arithmetic", "last-minute-arithmetic.html", "#0e7490", "AR"],
-      ["Reasoning", "last-minute-reasoning.html", "#0f766e", "RE"],
-      ["General Science", "last-minute-science.html", "#15803d", "GS"],
-      ["History", "last-minute-history.html", "#9a3412", "HI"],
-      ["National Movement", "last-minute-notes.html", "#b45309", "NM"],
-      ["Geography", "last-minute-geography.html", "#a16207", "GE"],
-      ["Polity", "last-minute-polity.html", "#4338ca", "PO"],
-      ["Economy", "last-minute-economy.html", "#047857", "EC"],
-      ["Telangana Movement", "last-minute-telangana.html", "#c2410c", "TM"],
+      ["Current Affairs 2026", "last-minute-current-affairs.html", "#be123c", "CA", "pdf/Last-Minute-Notes-Current-Affairs-2026.pdf"],
+      ["English", "last-minute-english.html", "#7c3aed", "EN", "pdf/Last-Minute-Notes-English.pdf"],
+      ["Arithmetic", "last-minute-arithmetic.html", "#0e7490", "AR", "pdf/Last-Minute-Notes-Arithmetic.pdf"],
+      ["Reasoning", "last-minute-reasoning.html", "#0f766e", "RE", "pdf/Last-Minute-Notes-Reasoning.pdf"],
+      ["General Science", "last-minute-science.html", "#15803d", "GS", "pdf/Last-Minute-Notes-General-Science.pdf"],
+      ["History", "last-minute-history.html", "#9a3412", "HI", "pdf/Last-Minute-Notes-History.pdf"],
+      ["National Movement", "last-minute-notes.html", "#b45309", "NM", "pdf/Last-Minute-Notes-National-Movement.pdf"],
+      ["Geography", "last-minute-geography.html", "#a16207", "GE", "pdf/Last-Minute-Notes-Geography.pdf"],
+      ["Polity", "last-minute-polity.html", "#4338ca", "PO", "pdf/Last-Minute-Notes-Polity.pdf"],
+      ["Economy", "last-minute-economy.html", "#047857", "EC", "pdf/Last-Minute-Notes-Economy.pdf"],
+      ["Telangana Movement", "last-minute-telangana.html", "#c2410c", "TM", "pdf/Last-Minute-Notes-Telangana-Movement.pdf"],
       ["Download all PDFs (ZIP)", "pdf/TG-PC-All-Revision-Notes.zip", "#1e40af", "⬇"]]],
     ["More", [
       ["Privacy policy", "privacy.html", "#64748b", "PP"],
@@ -107,9 +110,10 @@
   const ov = document.createElement("div"); ov.className = "pcn-ov";
   const dr = document.createElement("nav"); dr.className = "pcn-dr"; dr.setAttribute("aria-label", "Site menu"); dr.setAttribute("aria-hidden", "true");
   dr.innerHTML = `<div class="pcn-dh"><div><b>TG PC Free Mocktest</b><span>Telangana Police Constable prelims</span></div><button type="button" aria-label="Close menu">×</button></div>
-    <div class="pcn-dl">${MENU.map(([h, items]) => `<h4>${h}</h4>` + items.map(([label, href, col, ab]) => {
+    <div class="pcn-dl">${MENU.map(([h, items]) => `<h4>${h}</h4>` + items.map(([label, href, col, ab, pdf]) => {
       const url = new URL(href, ROOT).href, cur = url.split("#")[0] === here && !href.includes("#") && (href !== "" || !location.hash);
-      return `<a href="${url}"${cur ? ' class="cur" aria-current="page"' : ""}><i style="background:${col}">${ab}</i>${label}</a>`;
+      const link = `<a href="${url}"${cur ? ' class="cur" aria-current="page"' : ""}><i style="background:${col}">${ab}</i>${label}</a>`;
+      return pdf ? `<div class="pcn-row">${link}<a class="pcn-pdf" href="${new URL(pdf, ROOT).href}" download title="Download ${label} notes as PDF" aria-label="Download ${label} PDF">PDF</a></div>` : link;
     }).join("")).join("")}</div>`;
   document.body.append(ov, dr);
   const menuBtn = group.querySelector('[data-n="menu"]');

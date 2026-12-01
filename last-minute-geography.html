@@ -163,5 +163,5 @@ document.querySelectorAll(".tlc").forEach(box=>{const all=JSON.parse(box.dataset
 document.querySelectorAll(".bq").forEach(inp=>inp.oninput=()=>{const s=inp.value.trim().toLowerCase(),pg=inp.closest(".page");
  pg.querySelectorAll(".bk").forEach(b=>{let any=false;const rows=b.querySelectorAll("tbody tr, li");rows.forEach(r=>{const ok=!s||r.textContent.toLowerCase().includes(s);r.classList.toggle("hide",!ok);if(ok)any=true});b.classList.toggle("hide",!any)})});
 </script>
-<script src="nav.js"></script>
+<script src="nav.js?v=5"></script>
 </body></html>
