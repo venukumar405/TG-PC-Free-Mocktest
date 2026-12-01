@@ -468,27 +468,35 @@ function logout(){if(T&&!T.done&&!confirm("Leave this test? Your answers stay sa
   $("regform").reset();$("rerr").textContent="";show("reg")}
 
 /* ---------- question selection: no repeats per mobile ---------- */
-function seenMap(){ // id -> last time seen
+function seenMap(){ // id -> last time seen (submitted attempts + tests that were started and discarded)
   const m=new Map();
   for(const a of ATT){const t=new Date(a.at).getTime()||0;for(const id of (a.q||"").split(","))if(id)m.set(id,Math.max(m.get(id)||0,t))}
+  for(const [id,t] of LS.get("pc_xseen_"+user.mobile,[]))if(!m.has(id))m.set(id,t);
   return m}
+function markSeen(ids){if(!ids||!ids.length)return;const l=LS.get("pc_xseen_"+user.mobile,[]),t=Date.now();for(const id of ids)l.push([id,t]);LS.set("pc_xseen_"+user.mobile,l.slice(-4000))}
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
-function pick(sec,n,seen,used){
-  const pool=(BYSEC[sec]||[]).filter(q=>!used.has(q.id));
+/* Paper rules
+   1. never a question this candidate has already seen, until the fresh ones in that subject run out
+   2. inside one paper: never the same stem twice (sk), never the same fact twice (f),
+      and each template / statement topic (g) only once while fresh questions allow it */
+function pick(sec,n,seen,ctx){
+  const pool=(BYSEC[sec]||[]).filter(q=>!ctx.used.has(q.id));
   const fresh=shuffle(pool.filter(q=>!seen.has(q.id)));
-  // when fresh questions run out, reuse the ones seen longest ago
   const old=pool.filter(q=>seen.has(q.id)).sort((a,b)=>seen.get(a.id)-seen.get(b.id)||Math.random()-.5);
-  const out=[],perKey={};
-  const take=(list,cap)=>{for(const q of list){if(out.length>=n)return;if(out.includes(q))continue;
-      const k=q.k.startsWith("hw")?q.id:q.k;if((perKey[k]||0)>=cap)continue;perKey[k]=(perKey[k]||0)+1;out.push(q)}};
-  take(fresh,1);take(fresh,2);take(fresh,99);take(old,99);
-  out.forEach(q=>used.add(q.id));
-  return out}
+  const out=[];
+  const fits=(q,gcap,facts)=>{if(q.sk&&ctx.sk.has(q.sk))return false;
+    if(facts&&q.f&&q.f.some(x=>ctx.f.has(x)))return false;
+    const g=q.g||q.id;return (ctx.g[g]||0)<gcap};
+  const take=(list,gcap,facts)=>{for(const q of list){if(out.length>=n)return;if(ctx.used.has(q.id)||!fits(q,gcap,facts))continue;
+    out.push(q);ctx.used.add(q.id);if(q.sk)ctx.sk.add(q.sk);(q.f||[]).forEach(x=>ctx.f.add(x));const g=q.g||q.id;ctx.g[g]=(ctx.g[g]||0)+1}};
+  take(fresh,1,true);take(fresh,2,true);take(fresh,4,true);take(fresh,99,false);
+  take(old,1,true);take(old,3,true);take(old,99,false);
+  return shuffle(out)}
 function freshLeft(sec){const s=seenMap();return (BYSEC[sec]||[]).filter(q=>!s.has(q.id)).length}
 
 function newTest(tid){
-  const t=testById(tid),seen=seenMap(),used=new Set(),ids=[],secs=[];
-  for(const [s,n] of t.secs){const qs=pick(s,n,seen,used);secs.push([s,ids.length,ids.length+qs.length-1]);ids.push(...qs.map(q=>q.id))}
+  const t=testById(tid),seen=seenMap(),ctx={used:new Set(),sk:new Set(),f:new Set(),g:{}},ids=[],secs=[];
+  for(const [s,n] of t.secs){const qs=pick(s,n,seen,ctx);secs.push([s,ids.length,ids.length+qs.length-1]);ids.push(...qs.map(q=>q.id))}
   const N=ids.length;
   return {tid,name:t.name,ids,secs,ans:Array(N).fill(0),rev:Array(N).fill(false),vis:Array(N).fill(false),cur:0,
     dur:t.min*60,left:t.min*60,started:null,done:false,fresh:ids.filter(id=>!seen.has(id)).length}}
@@ -522,7 +530,7 @@ function dash(){
     $("resume").innerHTML=`<h3>Unfinished test</h3><p class="mut">${esc(saved.name)} — ${saved.ans.filter(Boolean).length} of ${saved.ids.length} answered, ${fmt(saved.left)} left.</p>
      <div class="ctl"><button class="pri" id="rsm">Resume test</button><button id="dsc">Discard</button></div>`;
     $("rsm").onclick=()=>{T=saved;startExam()};
-    $("dsc").onclick=()=>{if(confirm("Discard this unfinished test? It will not be recorded.")){LS.del(curKey());dash()}};
+    $("dsc").onclick=()=>{if(confirm("Discard this unfinished test? It will not be recorded.")){markSeen(saved.ids);LS.del(curKey());dash()}};
   }else $("resume").hidden=true;
   $("hist").innerHTML=histHTML("d");bindHist("d");
   show("dash");
@@ -619,7 +627,7 @@ function openIntro(tid){
   $("iok").checked=false;$("istart").disabled=true;
   show("intro")}
 $("iback").onclick=dash;$("iok").onchange=()=>{$("istart").disabled=!$("iok").checked};
-$("istart").onclick=()=>{if(!user)return show("reg");T=newTest(pendingTid);LS.del(curKey());startExam()};
+$("istart").onclick=()=>{if(!user)return show("reg");const old=LS.get(curKey(),null);if(old&&!old.done)markSeen(old.ids);T=newTest(pendingTid);LS.del(curKey());startExam()};
 
 /* ---------- exam ---------- */
 const QQ=i=>BYID[T.ids[i]];
