@@ -1,15 +1,24 @@
-# SI & PC Prelims Prep
+# TG Police Constable Prelims — CBT practice portal
 
-Free practice app for candidates preparing for the Telangana police recruitment Preliminary Written Tests — SI (Civil) & equivalent and Police Constable (Civil) & equivalent.
+Free computer-based mock tests for the Telangana Police Constable (PC) Preliminary Written Test.
 
-**Not an official app.** Not affiliated with TGPRB/TSLPRB, Telangana Police or the Government of Telangana. Official information: https://www.tgprb.in
+**Not an official site.** Not affiliated with TGPRB/TSLPRB, Telangana Police or the Government of Telangana. Official information: https://www.tgprb.in
 
-- 7-day plan that fits the exam date you choose (SI 29 Nov 2026, PC 20 Dec 2026, or your own date)
-- 120 Arithmetic and Reasoning question models, each with an exam shortcut and worked example
-- Fresh questions every time: Arithmetic and Reasoning questions are generated with new numbers; General Studies questions you have seen least come first
-- 8-question tests for 33 topics with an explanation for every option
-- 200-question Grand Mock in computer-based-test style (+1 / −0.20, 3 hours, auto-submit)
+Open: https://venukumar405.github.io/Final-TG-SI-Prep/
 
-Open: https://venukumar405.github.io/Final-TG-SI-Prep/ — Android: tap **Install app**; iPhone: Share → Add to Home Screen. Works offline after the first visit.
+## What candidates get
+- **Registration first** — name, 10-digit mobile number and (optional) district before any test can start.
+- **Full Mock Test** — 200 questions in 3 hours in the PC prelims pattern (English 20, Arithmetic 30, Reasoning 30, General Science 20, Current Affairs 25, History 20, Geography 15, Polity 15, Economy 10, Telangana Movement 15), +1 / −0.2.
+- **Mini Mock** (50 Qs / 45 min), **English Test** (50 Qs / 30 min) and a **25-question sectional test for every subject**.
+- **Fresh questions every attempt** — a bank of 3,243 questions, at least 270 per subject; questions a candidate has already seen are not repeated until the fresh ones in that subject run out.
+- **Score record for every candidate** — every attempt with date and time, test, correct / wrong / skipped, score, score %, accuracy and time taken; best and average score, change from the previous attempt, a score trend chart, subject strength with "Focus here" flags, review of any old attempt, and CSV download.
+- CBT screen: timer with auto-submit, question palette, mark for review, resume after the page closes, explanation for every question after submitting.
 
-Privacy: no account, no ads, no analytics; progress stays on your device. See privacy.html.
+## Storing everyone's data (admin)
+- `backend/Code.gs` + `backend/SETUP.md` — a free Google Sheet backend (Google Apps Script). Paste the web-app URL into `config.js` → every registration and attempt is saved to the sheet, history follows the candidate across devices, and a Full Mock leaderboard appears.
+- `admin.html` — all candidates and attempts, searchable and sortable, with CSV and JSON download (needs the admin key set in `Code.gs`). Without the backend it shows the records saved in that browser.
+
+## Files
+- `index.html` — the portal · `bank.json` — question bank · `config.js` — backend URL and exam date
+- `pc-mock-test-1.html`, `english-mock-2025/` — fixed papers · `last-minute-*.html` — revision notes
+- `privacy.html` — what is collected and why
