@@ -13,7 +13,7 @@ const SECTIONS = {
   "English": k => /^e[12]\./.test(k),
   "Arithmetic": k => /^a\d+\./.test(k),
   "Reasoning": k => /^r\d+\./.test(k),
-  "General Science": k => /^g[89]\./.test(k),
+  "General Science": k => /^(g[89]\.|x\.s)/.test(k),
   "Current Affairs": k => /^(c\.|g13\.)/.test(k),
   "History": k => /^(g[56]\.|x\.h)/.test(k),
   "Geography": k => /^(g7\.|x\.g)/.test(k),
@@ -28,7 +28,7 @@ const EASY = new Set(["a1.1","a1.6","a3.0","a4.0","a5.0","a7.0","a8.0","a9.0","a
 const PER = { "English": 40, "Arithmetic": 6, "Reasoning": 11, "Current Affairs": 34, "Economy": 42 };
 const PER_GS = 32, PER_H = 9;
 const KEYCAP = { "e1.0": 110, "e1.1": 90 };
-const ATOM_PER_TOPIC = 26;
+const ATOM_PER_TOPIC = 22;
 
 const bank = [], sigs = new Set(), stats = {};
 const add = (sec, item, sig) => { if (sigs.has(sig)) return false; sigs.add(sig); bank.push(item); stats[sec] = stats[sec] || {}; stats[sec].total = (stats[sec].total || 0) + 1; return true; };
@@ -53,7 +53,8 @@ for (const [sec, test] of Object.entries(SECTIONS)) {
   const keys = GEN.keys.filter(test).filter(k => !EASY.has(k));
   let made = 0;
   for (const k of keys) {
-    const cap = KEYCAP[k] || (/\.h\d/.test(k) ? PER_H : (PER[sec] || PER_GS));
+    let cap = KEYCAP[k] || (/\.h\d/.test(k) ? PER_H : (PER[sec] || PER_GS));
+    if (GEN.TABLES[k]) cap = Math.min(cap, Math.max(6, GEN.TABLES[k].rows.length * 3)); // small tables must not be recombined endlessly
     let n = 0, seed = h(k).split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     for (let t = 0; t < cap * 40 && n < cap; t++) {
       seed = (seed * 1103515245 + 12345) >>> 0;
@@ -66,7 +67,7 @@ for (const [sec, test] of Object.entries(SECTIONS)) {
       // for statement-type questions one explanation is enough (keeps the bank small)
       const w = hard ? q.w.map((x, j) => j === q.a ? esc(x) : "") : q.w.map(esc);
       const it = { id: h(k + "|" + sig), s: sec, q: stem, o: q.o.map(o => html ? o : esc(o)), a: q.a, w, k, g: k };
-      if (q.fk && q.fk.length) it.f = q.fk.map(x => h(x, 6));
+      if (q.fk && q.fk.length) it._fk = q.fk;
       if (add(sec, it, sig)) { n++; made++; }
     }
   }
@@ -82,8 +83,8 @@ function mkR(seed){ let s = seed >>> 0 || 1; const f = () => { s ^= s << 13; s >
 for (const tp of ATOMS) {
   const r = mkR(parseInt(h(tp.id, 8), 16)); let n = 0;
   for (let t = 0; t < 600 && n < ATOM_PER_TOPIC; t++) {
-    const four = r.f() < .4;
-    const size = four ? 4 : 3, nt = four ? r.p([0, 1, 2, 2, 3, 3, 4]) : r.p([1, 1, 2, 2, 2, 3]);
+    const roll = r.f(), four = roll < .2, two = roll >= .2 && roll < .6;
+    const size = four ? 4 : two ? 2 : 3, nt = four ? r.p([0, 1, 2, 2, 3, 3, 4]) : two ? r.p([0, 1, 1, 2]) : r.p([1, 1, 2, 2, 2, 3]);
     if (nt > tp.T.length || size - nt > tp.F.length) continue;
     const items = r.sh(r.sh(tp.T).slice(0, nt).map(x => [x, true]).concat(r.sh(tp.F).slice(0, size - nt).map(x => [x, false])));
     // never put a statement next to its own contradiction (same index in T and F lists)
@@ -92,7 +93,11 @@ for (const tp of ATOMS) {
     const list = items.map(([x], i) => `<p>${i + 1}. ${esc(x)}</p>`).join("");
     const expl = "✔ " + items.map(([x, ok], i) => `Statement ${i + 1} is ${ok ? "correct" : "incorrect"}`).join("; ") + ".";
     let opts, a;
-    if (four || r.f() < .45) { // how many are correct
+    if (two) { // 1 only / 2 only / both / neither
+      opts = ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"];
+      a = items[0][1] && items[1][1] ? 2 : items[0][1] ? 0 : items[1][1] ? 1 : 3;
+      var stem = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p><div class="fig"><div class="sl">${list}</div><p class="ca">Which of the statements given above is/are correct?</p></div>`;
+    } else if (four || r.f() < .45) { // how many are correct
       const lab = c => c === 0 ? "None" : c === size ? (size === 3 ? "All three" : "All four") : ["", "Only one", "Only two", "Only three"][c];
       const pool = size === 3 ? [0, 1, 2, 3] : [1, 2, 3, 4];
       if (!pool.includes(nt)) continue;
@@ -106,11 +111,68 @@ for (const tp of ATOMS) {
       var stem = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p><div class="fig"><div class="sl">${list}</div><p class="ca">Which of the statements given above is/are correct?</p></div>`;
     }
     const sig = norm(stem) + "|" + opts[a];
-    const it = { id: h("atom|" + sig), s: tp.s, q: stem, o: opts, a, w: opts.map((_, j) => j === a ? expl : ""), k: "s." + tp.id, g: "s." + tp.id, f: [h("atom|" + tp.id, 6)] };
+    // a statement and its contradiction (same position in the T and F lists) are the same fact
+    const _st = items.map(([x, ok]) => tp.id + ":" + (ok ? tp.T.indexOf(x) : tp.F.indexOf(x)));
+    const it = { id: h("atom|" + sig), s: tp.s, q: stem, o: opts, a, w: opts.map((_, j) => j === a ? expl : ""), k: "s." + tp.id, g: "s." + tp.id, _st };
     if (add(tp.s, it, sig)) { n++; stats[tp.s].concept = (stats[tp.s].concept || 0) + 1; }
   }
 }
 
+/* 3b. FACT TAGS — the same fact must be recognised wherever it appears (any table, statement set or hand-written question).
+   Tags = names and values of table rows found in the question text, plus full dates, plus the statement topic. */
+{
+  const MONTHS = "january|february|march|april|may|june|july|august|september|october|november|december";
+  const plain = x => norm(String(x).replace(/<[^>]+>/g, " "));
+  const rowsSeen = new Map();                      // distinct facts (key|value)
+  for (const t of Object.values(GEN.TABLES)) for (const r of t.rows) rowsSeen.set(plain(r[0]) + "|" + plain(r[1]), r);
+  const vCount = {};
+  for (const r of rowsSeen.values()) { const v = plain(r[1]); vCount[v] = (vCount[v] || 0) + 1; }
+  const phrases = new Map();                       // phrase -> tag
+  // one fact id per table row; its name, its value (if specific) and its short name all point to that id.
+  // A value shared by 2-3 rows (e.g. a date) links those rows to one id, so they are treated as one fact.
+  const fid = new Map(), rowId = new Map();
+  for (const r of rowsSeen.values()) {
+    const k = plain(r[0]), v = plain(r[1]), yr = /^\d{4}$/.test(v);
+    const head = plain(String(r[0]).split(/[(—–:,]/)[0]);
+    const isDate = /\b(january|february|march|april|may|june|july|august|september|october|november|december)\b/.test(v) || yr;
+    const vOk = (v.length >= 6 || yr) && ((vCount[v] || 0) === 1 || (isDate && (vCount[v] || 0) <= 3));
+    const id = (vOk && phrases.get(v)) || phrases.get(k) || "f:" + k;
+    if (k.length >= 8 && !phrases.has(k)) phrases.set(k, id);
+    if (vOk && !phrases.has(v)) phrases.set(v, id);
+    if (head.length >= 7 && head.split(" ").length <= 5 && !phrases.has(head)) phrases.set(head, id);
+    rowId.set(k + "|" + v, id);
+  }
+  const dateRe = new RegExp(`\\b(\\d{1,2} )?(${MONTHS}) \\d{4}\\b`, "g");
+  // drop phrases that are just common names (they appear in very many questions) — they are topics, not facts
+  { const df = new Map(), texts = bank.map(q => " " + norm(q.q + " " + q.o[q.a]) + " ");
+    for (const [ph] of phrases) { let c = 0; for (const t of texts) if (t.includes(" " + ph + " ")) c++; df.set(ph, c); }
+    const DFMAX = 45;
+    // only single words (e.g. "telangana", "godavari") and bare years are too generic to mean "the same fact"
+    const dropped = [...df].filter(([ph, c]) => c > DFMAX && (!ph.includes(" ") || /^\d{4}$/.test(ph))).sort((a, b) => b[1] - a[1]);
+    console.log("generic phrases dropped:", dropped.length, dropped.slice(0, 25).map(([p, c]) => p + "(" + c + ")").join(", "));
+    for (const [ph] of dropped) phrases.delete(ph); }
+  const plist = [...phrases.entries()].sort((a, b) => b[0].length - a[0].length);
+  const tagText = text => {
+    const t = " " + norm(text) + " ", tags = new Set();
+    for (const [ph, tag] of plist) if (t.includes(" " + ph + " ")) tags.add(tag);
+    for (const m of t.matchAll(dateRe)) tags.add("d:" + m[0]);
+    return tags;
+  };
+  // id of a table row inside a given table (rows are looked up by their key text)
+  const idOf = (k, key) => { const t = GEN.TABLES[k]; const r = t && t.rows.find(x => x[0] === key); return r ? rowId.get(plain(r[0]) + "|" + plain(r[1])) || "f:" + plain(r[0]) : "f:" + plain(key); };
+  for (const q of bank) {
+    let tags;
+    if (q._fk) tags = new Set(q._fk.map(key => idOf(q.k, key)));          // generated: exactly the facts it tests
+    else if (q.k.startsWith("s.")) {                                     // statements: each statement is one fact
+      tags = new Set();
+      const sts = [...q.q.matchAll(/<p>\d\. (.*?)<\/p>/g)].map(m => m[1]);
+      sts.forEach((st, i) => { const m = tagText(st); if (m.size) m.forEach(x => tags.add(x)); else tags.add("stmt:" + q._st[i]); });
+    } else tags = tagText(q.q + " " + q.o[q.a]);                         // hand-written: facts found in the text
+    q.f = [...tags].map(x => h(x, 5));
+  }
+  const per = {}; for (const q of bank) { per[q.s] = per[q.s] || new Set(); q.f.forEach(x => per[q.s].add(x)); }
+  console.log("distinct fact tags per section:", Object.fromEntries(Object.entries(per).map(([k, v]) => [k, v.size])));
+}
 /* 4. the same specific sentence must not come back with different options:
       stems shared by 2-4 questions keep only the first copy (generic instructions such as
       "Choose the correctly spelt word" are shared by many and are handled per paper below) */
@@ -122,6 +184,7 @@ const stemCount = {};
 for (const q of bank) { q._n = norm(q.q); stemCount[q._n] = (stemCount[q._n] || 0) + 1; }
 for (const q of bank) { if (stemCount[q._n] > 1) q.sk = h(q._n, 6); delete q._n; }
 
+for (const q of bank) { delete q._st; delete q._fk; }
 /* checks + output */
 const ids = new Set(bank.map(q => q.id)); if (ids.size !== bank.length) throw new Error("duplicate ids");
 for (const q of bank) { if (q.o.length !== 4 || q.a < 0 || q.a > 3 || new Set(q.o).size !== 4) throw new Error("bad q " + q.id + " " + q.k); }

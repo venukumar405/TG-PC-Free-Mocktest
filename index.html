@@ -480,25 +480,33 @@ function markSeen(ids){if(!ids||!ids.length)return;const l=LS.get("pc_xseen_"+us
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
 /* Paper rules
    1. never a question this candidate has already seen, until the fresh ones in that subject run out
-   2. inside one paper: never the same stem twice (sk), never the same fact twice (f),
-      and each template / statement topic (g) only once while fresh questions allow it */
+   2. inside one paper: never the same fact twice — every question carries fact tags (f) for the names, dates and
+      values it contains, matched across all sources — never the same stem (sk), each template / topic (g) once
+   3. facts used in the candidate's last 5 tests are kept out of the new paper whenever the bank allows */
+function recentTags(){const last=[...ATT].sort((a,b)=>new Date(b.at)-new Date(a.at)).slice(0,5),t=new Set();
+  for(const a of last)for(const id of (a.q||"").split(","))if(BYID[id]&&BYID[id].f)BYID[id].f.forEach(x=>t.add(x));return t}
 function pick(sec,n,seen,ctx){
   const pool=(BYSEC[sec]||[]).filter(q=>!ctx.used.has(q.id));
+  const rec=ctx.recent,ov=q=>(q.f||[]).reduce((c,x)=>c+(rec.has(x)?1:0),0);
   const fresh=shuffle(pool.filter(q=>!seen.has(q.id)));
-  const old=pool.filter(q=>seen.has(q.id)).sort((a,b)=>seen.get(a.id)-seen.get(b.id)||Math.random()-.5);
+  const freshByRecent=[...fresh].sort((a,b)=>ov(a)-ov(b));
+  const old=pool.filter(q=>seen.has(q.id)).sort((a,b)=>ov(a)-ov(b)||seen.get(a.id)-seen.get(b.id)||Math.random()-.5);
   const out=[];
-  const fits=(q,gcap,facts)=>{if(q.sk&&ctx.sk.has(q.sk))return false;
+  const fits=(q,gcap,facts,noRecent)=>{if(q.sk&&ctx.sk.has(q.sk))return false;
     if(facts&&q.f&&q.f.some(x=>ctx.f.has(x)))return false;
+    if(noRecent&&ov(q)>0)return false;
     const g=q.g||q.id;return (ctx.g[g]||0)<gcap};
-  const take=(list,gcap,facts)=>{for(const q of list){if(out.length>=n)return;if(ctx.used.has(q.id)||!fits(q,gcap,facts))continue;
+  const take=(list,gcap,facts,noRecent)=>{for(const q of list){if(out.length>=n)return;if(ctx.used.has(q.id)||!fits(q,gcap,facts,noRecent))continue;
     out.push(q);ctx.used.add(q.id);if(q.sk)ctx.sk.add(q.sk);(q.f||[]).forEach(x=>ctx.f.add(x));const g=q.g||q.id;ctx.g[g]=(ctx.g[g]||0)+1}};
-  take(fresh,1,true);take(fresh,2,true);take(fresh,4,true);take(fresh,99,false);
-  take(old,1,true);take(old,3,true);take(old,99,false);
+  take(fresh,1,true,true);take(fresh,2,true,true);take(fresh,99,true,true);   // brand-new facts only
+  take(freshByRecent,1,true,false);take(freshByRecent,99,true,false);       // fewest recently-seen facts first
+  take(old,99,true,false);                                                  // older questions, still no fact twice in this paper
+  take(freshByRecent,99,false,false);take(old,99,false,false);              // last resort (very long tests)
   return shuffle(out)}
 function freshLeft(sec){const s=seenMap();return (BYSEC[sec]||[]).filter(q=>!s.has(q.id)).length}
 
 function newTest(tid){
-  const t=testById(tid),seen=seenMap(),ctx={used:new Set(),sk:new Set(),f:new Set(),g:{}},ids=[],secs=[];
+  const t=testById(tid),seen=seenMap(),ctx={used:new Set(),sk:new Set(),f:new Set(),g:{},recent:recentTags()},ids=[],secs=[];
   for(const [s,n] of t.secs){const qs=pick(s,n,seen,ctx);secs.push([s,ids.length,ids.length+qs.length-1]);ids.push(...qs.map(q=>q.id))}
   const N=ids.length;
   return {tid,name:t.name,ids,secs,ans:Array(N).fill(0),rev:Array(N).fill(false),vis:Array(N).fill(false),cur:0,
