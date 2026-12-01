@@ -5,128 +5,209 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>TG PC Free Mocktest — Telangana Police Constable Prelims CBT</title>
 <meta name="description" content="Free computer-based mock tests for the Telangana Police Constable (PC) Preliminary Written Test: 200-question full mocks, sectional tests, fresh questions every attempt, score history and analytics. Not an official site.">
-<meta name="theme-color" content="#14295c">
+<meta name="theme-color" content="#0f2350">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <style>
-/* VOICE exam hall, calm and exact · IDEA a CBT console with a candidate record · PICTURE question pane + palette, attempt ledger
-   COLOUR police navy + khaki accent · TYPE system sans, tabular numbers · LAYOUT single column cards, exam = question left / palette right */
-:root{color-scheme:light dark;--bg:light-dark(#f4f5f7,#0f1420);--card:light-dark(#fff,#171e2c);--ink:light-dark(#141a26,#e6e9ef);
---mut:light-dark(#5b6476,#9aa3b5);--line:light-dark(#dfe3ea,#2a3346);--nav:#14295c;--navt:light-dark(#14295c,#9db4ff);--acc:#b8860b;--ok:#15803d;--bad:#c0262d;--rev:#7c3aed;--ans:#15803d;
---soft:light-dark(#eef1f6,#1f2738)}
+/* VOICE calm, exact exam hall · IDEA a candidate console: hero summary, test cards, a clean ledger
+   COLOUR deep police navy header, royal-blue actions, slate neutrals, one colour per subject · TYPE system sans, tabular figures
+   LAYOUT soft cards on a cool grey page; exam = question left / palette right */
+:root{color-scheme:light dark;--bg:light-dark(#f3f5f9,#0b1220);--card:light-dark(#fff,#121a2b);--ink:light-dark(#16202f,#e5e9f2);
+--mut:light-dark(#5f6b7d,#97a3b8);--line:light-dark(#e3e8f0,#24304a);--hdr:#0f2350;--pri:#1e40af;--prit:light-dark(#1e40af,#a9c1ff);
+--ok:#15803d;--bad:#b91c1c;--rev:#6d28d9;--warn:#b45309;--ans:#15803d;--soft:light-dark(#f1f4fa,#18223a);
+--sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
-header{background:var(--nav);color:#fff;padding:10px max(3vw,14px);display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:5}
-header h1{font-size:17px;margin:0;flex:1;line-height:1.25}
-header h1 small{display:block;font-weight:400;font-size:12px;opacity:.8}
-#who{font-size:13.5px;opacity:.95}
-#who button{min-height:34px;padding:4px 10px;font-size:13px;background:transparent;color:#fff;border-color:#ffffff55;margin-left:6px}
-.tm{font:700 20px ui-monospace,monospace;background:#0b1a3d;padding:4px 12px;border-radius:8px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+header{background:var(--hdr);color:#fff;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(15,35,80,.2)}
+.brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
+.brand .lg{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1e40af);display:grid;place-items:center;font:800 13px/1 system-ui;letter-spacing:.02em;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
+.brand h1{font-size:16.5px;margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.brand h1 small{display:block;font-weight:400;font-size:12px;opacity:.75}
+#who{font-size:13.5px;display:flex;align-items:center;gap:8px}
+#who .av{width:30px;height:30px;border-radius:50%;background:#fff2;display:grid;place-items:center;font-weight:700;font-size:13px}
+#who button{min-height:32px;padding:4px 10px;font-size:13px;background:transparent;color:#fff;border-color:#ffffff40}
+.tm{font:700 19px ui-monospace,SFMono-Regular,Menlo,monospace;background:#ffffff1a;padding:5px 12px;border-radius:10px;font-variant-numeric:tabular-nums}
 .tm.low{background:var(--bad)}
 button,select,input{font:inherit}
-button{cursor:pointer;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 14px;min-height:44px}
-button.pri{background:var(--nav);color:#fff;border-color:var(--nav)}
-button.acc{background:var(--acc);color:#fff;border-color:var(--acc)}
+button{cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:9px 16px;min-height:44px;font-weight:600;font-size:15px}
+button:hover{border-color:light-dark(#c5cede,#3a4866)}
+button.pri{background:var(--pri);color:#fff;border-color:var(--pri)}button.pri:hover{background:#1b3a9e}
+button.acc{background:#fff7ed;color:var(--warn);border-color:#fed7aa}
+:root .acc{background:light-dark(#fff7ed,#2a1c0c);border-color:light-dark(#fed7aa,#5a3a14)}
 button:disabled{opacity:.55;cursor:not-allowed}
-a{color:var(--navt)}
-main{max-width:1240px;margin:0 auto;padding:16px max(3vw,12px) 40px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin-bottom:16px}
-h2{font-size:24px;line-height:1.15;margin:0 0 6px}h3{font-size:17px;margin:0 0 10px}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #93b4ff;outline-offset:2px}
+a{color:var(--prit)}
+main{max-width:1200px;margin:0 auto;padding:20px max(3vw,12px) 40px}
+.card{scroll-margin-top:84px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px 22px;margin-bottom:18px;box-shadow:var(--sh)}
+h2{font-size:24px;line-height:1.2;margin:0 0 6px;letter-spacing:-.01em}
+h3{font-size:17px;margin:0 0 4px}
+.sub{color:var(--mut);font-size:14px;margin:0 0 14px}
 .mut{color:var(--mut);font-size:14px}
 .hide{display:none!important}
 /* registration */
-.reg{max-width:520px;margin:4vh auto 0}
-.reg h2{font-size:28px}
-label.f{display:block;font-weight:600;font-size:14.5px;margin:14px 0 4px}
-input.t{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);min-height:46px}
-input.t:focus{outline:3px solid #b8860b66;border-color:var(--acc)}
-.chk{display:flex;gap:10px;align-items:flex-start;margin:16px 0;font-size:14.5px}.chk input{width:20px;height:20px;margin-top:2px;flex:none}
+.reg{max-width:500px;margin:4vh auto 0;padding:28px}
+.reg .lg2{width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;display:grid;place-items:center;font:800 16px system-ui;margin-bottom:14px}
+.reg h2{font-size:26px}
+label.f{display:block;font-weight:600;font-size:14px;margin:16px 0 6px}
+input.t{width:100%;padding:11px 13px;border:1px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);min-height:46px}
+input.t:focus{border-color:var(--pri);outline:3px solid #93b4ff66}
+.chk{display:flex;gap:10px;align-items:flex-start;margin:18px 0 8px;font-size:14px;color:var(--mut)}.chk input{width:20px;height:20px;margin-top:1px;flex:none;accent-color:var(--pri)}
 .err{color:var(--bad);font-size:14px;min-height:20px;margin:6px 0}
-.note{border-left:4px solid var(--acc);background:var(--soft);padding:8px 12px;border-radius:6px;font-size:14px;margin-top:14px}
-/* dashboard */
-.hello{display:flex;flex-wrap:wrap;gap:12px;align-items:end;justify-content:space-between}
-.count{font-size:14px;color:var(--mut)}.count b{font-size:22px;color:var(--acc);font-variant-numeric:tabular-nums}
-.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.test{border:1px solid var(--line);border-radius:10px;padding:14px;display:flex;flex-direction:column;gap:6px;background:var(--card)}
-.test.main{border:2px solid var(--nav);grid-column:1/-1}
-.test h4{margin:0;font-size:16px}.test p{margin:0;font-size:13.5px;color:var(--mut)}
-.test .meta{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.note{display:flex;gap:10px;align-items:flex-start;background:var(--soft);padding:10px 12px;border-radius:10px;font-size:13.5px;margin-top:16px;color:var(--mut)}
+/* dashboard hero */
+.hero{background:linear-gradient(135deg,#0f2350 0%,#1e3a8a 60%,#1e40af 100%);color:#fff;border:0;display:grid;grid-template-columns:1fr auto;gap:18px;align-items:center}
+.hero h2{color:#fff;font-size:26px}.hero .sub{color:#c7d4f5;margin:0}
+.cd{background:#ffffff14;border:1px solid #ffffff26;border-radius:14px;padding:10px 16px;text-align:center;min-width:120px}
+.cd b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.cd span{font-size:12.5px;color:#c7d4f5}
+.qs{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.qs div{background:#ffffff10;border:1px solid #ffffff1f;border-radius:12px;padding:10px 14px}
+.qs b{display:block;font-size:22px;font-variant-numeric:tabular-nums}.qs span{font-size:12.5px;color:#c7d4f5}
+/* tests */
+.tests{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.test{border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:8px;background:var(--card);transition:box-shadow .15s,border-color .15s}
+.test:hover{box-shadow:var(--sh);border-color:light-dark(#c9d3e6,#33415f)}
+.test .top{display:flex;gap:12px;align-items:center}
+.chip{width:40px;height:40px;border-radius:11px;display:grid;place-items:center;color:#fff;font:700 13px/1 system-ui;flex:none}
+.test h4{margin:0;font-size:15.5px;line-height:1.3}.test p{margin:0;font-size:13.5px;color:var(--mut)}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.pill{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--soft);color:var(--mut);font-variant-numeric:tabular-nums}
+.pill.g{background:light-dark(#e7f6ec,#0f2a1a);color:var(--ok)}
 .test button{margin-top:auto}
-.test.main .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-.links{display:flex;flex-wrap:wrap;gap:8px}.links a{border:1px solid var(--line);border-radius:8px;padding:8px 12px;text-decoration:none;font-size:14.5px;background:var(--card)}
+.test.main{grid-column:1/-1;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid light-dark(#c7d6fb,#2b3f72);background:light-dark(linear-gradient(180deg,#f6f9ff,#fff),var(--card))}
+.test.main .chip{width:52px;height:52px;font-size:16px}
+.test.main .tx{flex:1;min-width:220px;display:flex;flex-direction:column;gap:6px}
+.test.main h4{font-size:18px}
+.test.main button{margin:0;min-width:180px}
+.links{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:10px}
+.links a{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 12px;text-decoration:none;font-size:14.5px;color:var(--ink);background:var(--card);font-weight:600}
+.links a:hover{border-color:light-dark(#c9d3e6,#33415f);box-shadow:var(--sh)}
+.links a .chip{width:32px;height:32px;font-size:11px;border-radius:9px}
 /* stats */
-.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:8px 0 14px}
-.tiles div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}
-.tiles b{display:block;font-size:clamp(22px,4vw,30px);line-height:1.1;font-variant-numeric:tabular-nums}
-.tiles span{font-size:13px;color:var(--mut)}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:8px 0 16px}
+.tiles div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--card)}
+.tiles span{display:block;font-size:12.5px;color:var(--mut)}
+.tiles b{display:block;font-size:clamp(21px,3.4vw,27px);line-height:1.15;font-variant-numeric:tabular-nums;margin-top:2px}
 .tiles .up{color:var(--ok)}.tiles .down{color:var(--bad)}
-.tw{overflow-x:auto;border:1px solid var(--line);border-radius:10px}
+.tw{overflow-x:auto;border:1px solid var(--line);border-radius:12px}
 table.d{border-collapse:collapse;width:100%;font-size:14px;white-space:nowrap}
-table.d th,table.d td{padding:7px 10px;border-bottom:1px solid var(--line);text-align:left}
-table.d th{background:var(--soft);font-size:13px;position:sticky;top:0}
+table.d th,table.d td{padding:9px 12px;border-bottom:1px solid var(--line);text-align:left}
+table.d tbody tr:last-child td{border-bottom:0}
+table.d th{background:var(--soft);font-size:12.5px;font-weight:600;color:var(--mut);text-transform:uppercase;letter-spacing:.03em}
 table.d td.n,table.d th.n{text-align:right;font-variant-numeric:tabular-nums}
-table.d tr.best td{background:light-dark(#fff8e6,#2a2410)}
-table.d button{min-height:32px;padding:3px 10px;font-size:13px}
+table.d tbody tr:hover td{background:light-dark(#f8fafd,#151f33)}
+table.d tr.best td{background:light-dark(#fffaeb,#251f10)}
+table.d button{min-height:32px;padding:3px 12px;font-size:13px}
 .trend{width:100%;height:auto;display:block}
 .trend text{font-size:11px;fill:var(--mut)}
-.bar{height:8px;background:var(--line);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--ok)}
-.bar.w i{background:var(--acc)}.bar.b i{background:var(--bad)}
-.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:10px}
-.tool select{padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
-.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:99px;background:var(--soft)}
-.tag.weak{background:light-dark(#fdeaea,#331517);color:var(--bad)}.tag.strong{background:light-dark(#e6f6ec,#0f2a1a);color:var(--ok)}
+.bar{height:8px;background:var(--soft);border-radius:4px;overflow:hidden;min-width:80px}.bar i{display:block;height:100%;background:var(--ok);border-radius:4px}
+.bar.w i{background:#d97706}.bar.b i{background:var(--bad)}
+.tool{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.tool select{padding:7px 10px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:40px}
+.tag{display:inline-block;font-size:12px;padding:2px 9px;border-radius:99px;background:var(--soft);font-weight:600}
+.tag.weak{background:light-dark(#fdecec,#331517);color:var(--bad)}.tag.strong{background:light-dark(#e7f6ec,#0f2a1a);color:var(--ok)}
+h4.sh{margin:20px 0 8px;font-size:15px}
 /* instructions */
-.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:14px 0}
-.rules div{border:1px solid var(--line);border-radius:10px;padding:10px 12px}.rules b{display:block;font-size:24px;color:var(--navt)}
-ul.ins{padding-left:20px;margin:8px 0}ul.ins li{margin:3px 0}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
+.rules div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);font-size:13px;color:var(--mut)}.rules b{display:block;font-size:23px;color:var(--prit)}
+ul.ins{padding-left:20px;margin:14px 0;color:var(--mut);font-size:14.5px}ul.ins li{margin:4px 0}
 /* exam */
-.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px;align-items:start}
-.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px}.tabs button{flex:none;font-size:13px;min-height:36px;padding:6px 10px}
-.tabs button.on{background:var(--nav);color:#fff;border-color:var(--nav)}
-.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:14px;margin-bottom:8px}
+.exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.tabs button{flex:none;font-size:13px;min-height:36px;padding:6px 12px;border-radius:99px}
+.tabs button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.qhead{display:flex;justify-content:space-between;gap:10px;color:var(--mut);font-size:13.5px;margin-bottom:10px;padding-bottom:10px;border-bottom:1px solid var(--line)}
+.qhead #qsec{background:var(--soft);padding:2px 10px;border-radius:99px;font-weight:600}
 .st{font-size:17px;font-weight:600;margin:0 0 8px}.sl p{margin:3px 0 3px 4px}.ca{margin:6px 0 0;font-weight:600}
 #qbody p{margin:4px 0}
-table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}table.ml th,table.ml td{border:1px solid var(--line);padding:6px 10px;text-align:left;vertical-align:top}
+table.ml{border-collapse:collapse;width:100%;margin:8px 0;font-size:15px}table.ml th,table.ml td{border:1px solid var(--line);padding:7px 10px;text-align:left;vertical-align:top}
 table.ml th{background:var(--soft)}
 .fig{overflow-x:auto;margin:8px 0}.fig table{border-collapse:collapse}.fig td,.fig th{border:1px solid var(--line);padding:4px 8px;text-align:center}
 .fig svg{max-width:100%;height:auto}
-.opts{display:grid;gap:8px;margin-top:14px}
-.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:10px 12px}
-.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-weight:700;font-size:14px}
-.opt.sel{border-color:var(--nav);background:light-dark(#e8eefc,#1c2a4d)}.opt.sel .k{background:var(--nav);border-color:var(--nav);color:#fff}
-.opt.right{border-color:var(--ok);background:light-dark(#e6f6ec,#0f2a1a)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
-.opt.wrong{border-color:var(--bad);background:light-dark(#fdeaea,#331517)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
-.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.pal{position:sticky;top:70px}.pal h3{margin:0 0 8px;font-size:15px}
+.opts{display:grid;gap:10px;margin-top:16px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;width:100%;padding:11px 14px;font-weight:500;border-radius:12px}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;border:2px solid light-dark(#b8c2d3,#4a5878);display:grid;place-items:center;font-weight:700;font-size:13.5px;color:var(--mut)}
+.opt:hover{background:var(--soft)}
+.opt.sel{border-color:var(--pri);background:light-dark(#eef3ff,#16244a)}.opt.sel .k{background:var(--pri);border-color:var(--pri);color:#fff}
+.opt.right{border-color:var(--ok);background:light-dark(#ecf8f0,#0f2a1a)}.opt.right .k{background:var(--ok);border-color:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:light-dark(#fdeeee,#331517)}.opt.wrong .k{background:var(--bad);border-color:var(--bad);color:#fff}
+.ctl{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.pal{position:sticky;top:76px}.pal h3{margin:0 0 6px;font-size:15px}
 .grid{display:grid;grid-template-columns:repeat(8,1fr);gap:5px;max-height:52vh;overflow:auto;padding:2px}
-.grid button{min-height:32px;padding:0;font-size:12px;border-radius:6px}
+.grid button{min-height:32px;padding:0;font-size:12px;border-radius:7px;font-weight:600}
 .grid button.a{background:var(--ans);color:#fff;border-color:var(--ans)}
 .grid button.r{background:var(--rev);color:#fff;border-color:var(--rev)}
 .grid button.v:not(.a):not(.r){border-color:var(--bad);color:var(--bad)}
-.grid button.cur{outline:3px solid var(--acc);outline-offset:1px}
-.grid button.ok{background:var(--ok);color:#fff}.grid button.no{background:var(--bad);color:#fff}
-.leg{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--mut);margin:10px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
-.cnt{font-size:13.5px;margin:6px 0 10px;color:var(--mut)}
-.exp{margin-top:12px;padding:10px 12px;border-radius:8px;background:light-dark(#f0fdf4,#0f2a1a);font-size:15px}
+.grid button.cur{outline:3px solid #f59e0b;outline-offset:1px}
+.grid button.ok{background:var(--ok);color:#fff;border-color:var(--ok)}.grid button.no{background:var(--bad);color:#fff;border-color:var(--bad)}
+.leg{display:flex;flex-wrap:wrap;gap:8px 12px;font-size:12.5px;color:var(--mut);margin:12px 0}.leg i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:4px;vertical-align:-1px}
+.cnt{font-size:13px;margin:0 0 10px;color:var(--mut)}
+.exp{margin-top:14px;padding:12px 14px;border-radius:12px;background:light-dark(#f0f7ff,#12213d);border:1px solid light-dark(#d6e4fb,#22355e);font-size:15px}
 .exp p{margin:4px 0}
 /* result */
-.big{display:flex;gap:12px;flex-wrap:wrap;margin:14px 0}.big div{flex:1 1 140px;border:1px solid var(--line);border-radius:10px;padding:12px}
-.big b{display:block;font-size:clamp(26px,5vw,40px);line-height:1.1;font-variant-numeric:tabular-nums}
-.big .score b{color:var(--navt)}
-.sync{font-size:13.5px;padding:6px 10px;border-radius:6px;background:var(--soft);display:inline-block}
-.modal{position:fixed;inset:0;background:#0008;display:grid;place-items:center;z-index:10;padding:16px}
+.big{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:16px 0}
+.big div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;font-size:13px;color:var(--mut)}
+.big b{display:block;font-size:clamp(24px,4.2vw,34px);line-height:1.1;font-variant-numeric:tabular-nums;color:var(--ink)}
+.big .score{background:linear-gradient(135deg,#0f2350,#1e40af);border:0;color:#c7d4f5}.big .score b{color:#fff}.big .score .mut{color:#c7d4f5}
+.sync{font-size:13.5px;padding:6px 12px;border-radius:99px;background:var(--soft);display:inline-block;color:var(--mut)}
+.modal{position:fixed;inset:0;background:rgba(10,18,40,.5);display:grid;place-items:center;z-index:10;padding:16px}
 .modal .card{max-width:440px;margin:0}
 .loading{text-align:center;padding:60px 10px;color:var(--mut)}
-footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13px;color:var(--mut)}
+footer{max-width:1200px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13px;color:var(--mut)}
 @media(max-width:900px){.exam{grid-template-columns:1fr}.pal{position:static}.grid{grid-template-columns:repeat(10,1fr);max-height:none}}
-@media(max-width:520px){.grid{grid-template-columns:repeat(7,1fr)}h2{font-size:21px}header{gap:8px;padding:8px 12px}header h1{font-size:14.5px}header h1 small{display:none}#who{font-size:12.5px}.tm{font-size:17px}.card{padding:14px}}
-@media(prefers-reduced-motion:no-preference){.opt{transition:background .12s}}
+@media(max-width:640px){.hero{grid-template-columns:1fr}.qs{grid-template-columns:repeat(2,1fr)}.cd{text-align:left}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(7,1fr)}h2{font-size:21px}.hero h2{font-size:22px}header{gap:8px;padding:8px 10px}
+ .brand{display:none}#who{margin-left:auto}#who button{padding:4px 8px}#who .nm,#who .av{display:none}.tm{font-size:16px}.card{padding:16px;border-radius:14px}}
+@media(prefers-reduced-motion:no-preference){.opt{transition:background .12s,border-color .12s}}
+/* CBT exam console */
+.qpane{display:flex;flex-direction:column;gap:12px;min-width:0}
+.etop{display:flex;flex-direction:column;gap:10px}
+.ename{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.ename b{font-size:18px}.ename span{color:var(--mut);font-size:14px}
+.tabs{padding-bottom:2px}
+.tabs button{display:inline-flex;align-items:center;gap:8px}
+.tabs button small{font-size:11.5px;font-weight:600;padding:1px 7px;border-radius:99px;background:var(--soft);color:var(--mut)}
+.tabs button.on small{background:#ffffff2e;color:#fff}
+.qcard{margin:0;min-height:320px}
+.qhead b{color:var(--ink);font-size:15.5px}
+.qmeta{display:flex;gap:10px;align-items:center;flex-wrap:wrap;justify-content:flex-end}
+.mk{font-size:12.5px;color:var(--mut)}.mk em{font-style:normal;font-weight:700;color:var(--ok);margin-left:4px}.mk em.neg{color:var(--bad)}
+.actbar{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px;box-shadow:var(--sh)}
+.actbar .l,.actbar .r{display:flex;gap:8px;flex-wrap:wrap}
+button.vio{background:light-dark(#f5f0ff,#21163d);color:light-dark(#5b21b6,#c4b5fd);border-color:light-dark(#ddd0fb,#3e2a72)}
+.pal{position:sticky;top:76px;margin:0;padding:16px}
+.cand{display:flex;gap:12px;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:1px solid var(--line)}
+.cand .av{width:44px;height:44px;border-radius:12px;background:linear-gradient(135deg,#3b82f6,#1e40af);color:#fff;display:grid;place-items:center;font-weight:800;font-size:18px;flex:none}
+.cand b{display:block;font-size:14.5px;line-height:1.25}.cand span{font-size:12.5px;color:var(--mut)}
+.pal .leg{display:grid;grid-template-columns:1fr 1fr;gap:8px 10px;margin:0 0 12px;font-size:12.5px;color:var(--mut)}
+.pal .leg span{display:flex;align-items:center;gap:7px;line-height:1.2}.pal .leg .w{grid-column:1/-1}
+.leg.big2{display:flex;flex-wrap:wrap;gap:10px 18px;font-size:13.5px;color:var(--mut);margin:6px 0 4px}
+.leg.big2 span{display:flex;align-items:center;gap:8px}
+.ps{display:inline-grid;place-items:center;min-width:30px;height:30px;padding:0 4px;border-radius:7px;font:600 12px/1 system-ui;font-style:normal;
+  border:1px solid light-dark(#cbd5e1,#3a4866);background:light-dark(#f8fafc,#18223a);color:var(--ink);position:relative;flex:none}
+i.ps{width:26px;min-width:26px;height:26px;font-size:11px}
+.ps.na{background:#dc2626;border-color:#dc2626;color:#fff;border-radius:7px 7px 14px 14px}
+.ps.an{background:#16a34a;border-color:#16a34a;color:#fff;border-radius:14px 14px 7px 7px}
+.ps.mr{background:#7c3aed;border-color:#7c3aed;color:#fff;border-radius:50%}
+.ps.am{background:#7c3aed;border-color:#7c3aed;color:#fff;border-radius:50%}
+.ps.am::after{content:"";position:absolute;right:-2px;bottom:-2px;width:10px;height:10px;border-radius:50%;background:#16a34a;border:2px solid var(--card)}
+.ps.ok{background:#16a34a;border-color:#16a34a;color:#fff}.ps.no{background:#dc2626;border-color:#dc2626;color:#fff}
+.leg i.ps{display:inline-grid;width:26px;min-width:26px;height:26px;margin:0;vertical-align:middle}
+.palh{display:flex;justify-content:space-between;align-items:baseline;margin:4px 0 8px;font-size:14px}.palh span{font-size:12.5px;color:var(--mut)}
+.grid{grid-template-columns:repeat(6,1fr);gap:8px;max-height:46vh;margin-bottom:14px}
+.grid button.ps{width:100%;height:36px;min-height:36px;font-size:12.5px;padding:0}
+.grid button.cur{outline:3px solid #f59e0b;outline-offset:2px}
+.modal .card{max-width:760px;width:100%;max-height:90vh;overflow:auto}
+table.d tr.tot td{font-weight:700;background:var(--soft)}
+ol.ins{padding-left:22px;margin:8px 0;color:var(--ink);font-size:14.5px}ol.ins li{margin:5px 0}
+.decl{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);margin:18px 0 4px}
+@media(max-width:900px){.pal{position:static}.grid{grid-template-columns:repeat(8,1fr)}
+ .actbar{position:sticky;bottom:8px;z-index:4}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(6,1fr)}.actbar button{flex:1 1 auto;padding:9px 10px;font-size:14px}.actbar .l,.actbar .r{flex:1 1 100%}.qcard{min-height:0}}
 </style>
 </head>
 <body>
 <header>
-  <h1>TG PC Free Mocktest<small>Telangana Police Constable prelims · not an official TGPRB site</small></h1>
+  <div id="pcnav"></div>
+  <div class="brand"><div class="lg">PC</div><h1>TG PC Free Mocktest<small>Telangana Police Constable prelims · free practice</small></h1></div>
   <span id="who" class="hide"></span>
   <span class="tm hide" id="tm" aria-live="off">3:00:00</span>
 </header>
@@ -135,6 +216,7 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13p
 
   <!-- 1. registration: no test can start without it -->
   <section id="reg" class="card reg hide">
+    <div class="lg2">PC</div>
     <h2>Candidate registration</h2>
     <p class="mut">Enter your name and mobile number to start. Every attempt you make is recorded against this number, so use the same number each time to keep your full score history and get fresh questions on every attempt.</p>
     <form id="regform" novalidate>
@@ -149,40 +231,42 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13p
       <div class="err" id="rerr" role="alert"></div>
       <button class="pri" id="rgo" type="submit" style="width:100%">Continue</button>
     </form>
-    <div class="note" id="modeNote"></div>
+    <div class="note"><span aria-hidden="true">🔒</span><span id="modeNote"></span></div>
   </section>
 
   <!-- 2. dashboard -->
   <section id="dash" class="hide">
-    <div class="card">
-      <div class="hello">
-        <div><h2 id="hi">Welcome</h2><div class="mut" id="hisub"></div></div>
-        <div class="count" id="countdown"></div>
-      </div>
-    </div>
-    <div class="card">
-      <h3>Choose a test</h3>
-      <div class="tests" id="tests"></div>
-      <p class="mut" style="margin:10px 0 0">Scoring in every test: +1 for a correct answer, −0.2 for a wrong answer, 0 for a question not attempted. Questions you have already seen are not repeated until you have used up the fresh ones in that subject.</p>
+    <div class="card hero">
+      <div><h2 id="hi">Welcome</h2><p class="sub" id="hisub"></p></div>
+      <div class="cd" id="countdown"></div>
+      <div class="qs" id="qstats"></div>
     </div>
     <div class="card" id="resume" hidden></div>
-    <div class="card">
+    <div class="card" id="tests-card">
+      <h3>Choose a test</h3>
+      <p class="sub">+1 for a correct answer, −0.2 for a wrong answer, 0 if not attempted. Questions you have already seen are not repeated until the fresh ones in that subject run out.</p>
+      <div class="tests" id="tests"></div>
+    </div>
+    <div class="card" id="record">
       <h3>Your score record</h3>
+      <p class="sub">Every attempt you submit, with score, accuracy, time and subject analysis.</p>
       <div id="hist"></div>
     </div>
     <div class="card" id="lbcard" hidden>
       <h3>Top scores — Full Mock Test</h3>
+      <p class="sub">Best Full Mock score of each candidate.</p>
       <div id="lb" class="mut">Loading…</div>
     </div>
     <div class="card">
       <h3>Revision material</h3>
+      <p class="sub">Fixed practice papers and last-minute notes.</p>
       <div class="links">
-        <a href="pc-mock-test-1.html">PC Mock Test 1 (fixed paper)</a>
-        <a href="english-mock-2025/">PC English Mock 2025</a>
-        <a href="last-minute-current-affairs.html">Current Affairs 2026 notes</a>
-        <a href="last-minute-notes.html">National Movement notes</a>
-        <a href="last-minute-polity.html">Polity notes</a>
-        <a href="last-minute-economy.html">Economy notes</a>
+        <a href="pc-mock-test-1.html"><span class="chip" style="background:#334155">M1</span>PC Mock Test 1</a>
+        <a href="english-mock-2025/"><span class="chip" style="background:#334155">E1</span>PC English Mock 2025</a>
+        <a href="last-minute-current-affairs.html"><span class="chip" style="background:#be123c">CA</span>Current Affairs 2026</a>
+        <a href="last-minute-notes.html"><span class="chip" style="background:#9a3412">NM</span>National Movement</a>
+        <a href="last-minute-polity.html"><span class="chip" style="background:#4338ca">PO</span>Polity</a>
+        <a href="last-minute-economy.html"><span class="chip" style="background:#15803d">EC</span>Economy</a>
       </div>
     </div>
   </section>
@@ -190,41 +274,48 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13p
   <!-- 3. instructions -->
   <section id="intro" class="card hide">
     <h2 id="iname">Test</h2>
-    <p class="mut" id="isub"></p>
+    <p class="sub" id="isub"></p>
     <div class="rules" id="irules"></div>
     <div class="tw"><table class="d" id="isecs"></table></div>
-    <ul class="ins">
-      <li>The timer starts when you press <b>Start test</b>; the test submits itself when time runs out.</li>
-      <li>Use the palette to jump to any question. <b>Mark for review</b> keeps a question purple so you can return to it.</li>
-      <li>If the page closes, your answers are saved on this device and you can resume from the home screen.</li>
+    <h4 class="sh">General instructions</h4>
+    <ol class="ins">
+      <li>The clock is set on the server-style timer at the top right. The test is submitted automatically when the time reaches zero.</li>
+      <li>Click a question number in the palette to go to it directly. Use the section tabs to move between subjects.</li>
+      <li>Select an option and click <b>Save &amp; Next</b> to save your answer. <b>Clear Response</b> removes the selected option.</li>
+      <li><b>Mark for Review &amp; Next</b> flags the question so you can come back to it. An answered question that is marked for review is still evaluated.</li>
+      <li>If the page closes, your answers stay saved on this device and you can resume from the home screen.</li>
       <li>After submitting you get your score, section-wise analysis and an explanation for every question.</li>
-    </ul>
-    <div class="ctl"><button class="pri" id="istart">Start test</button><button id="iback">Back</button></div>
+    </ol>
+    <h4 class="sh">Question palette</h4>
+    <div class="leg big2">
+      <span><i class="ps nv">1</i>Not visited</span><span><i class="ps na">2</i>Not answered</span><span><i class="ps an">3</i>Answered</span>
+      <span><i class="ps mr">4</i>Marked for review</span><span><i class="ps am">5</i>Answered &amp; marked for review (will be evaluated)</span>
+    </div>
+    <label class="chk decl"><input type="checkbox" id="iok"> <span>I have read and understood the instructions. I agree that I will not use any unfair means during this practice test.</span></label>
+    <div class="ctl"><button id="iback">Back</button><button class="pri" id="istart" disabled>I am ready to begin</button></div>
   </section>
 
   <!-- 4. exam -->
   <section id="exam" class="exam hide">
-    <div>
-      <div class="tabs" id="tabs"></div>
-      <div class="card" style="margin:0">
-        <div class="qhead"><span id="qno"></span><span id="qsec"></span></div>
+    <div class="qpane">
+      <div class="etop"><div class="ename"><b id="ename">Test</b><span id="esec"></span></div><div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div></div>
+      <div class="card qcard">
+        <div class="qhead"><b id="qno"></b><span class="qmeta"><span id="qsec"></span><span class="mk">Marks <em>+1</em> <em class="neg">−0.2</em></span></span></div>
         <div id="qbody"></div>
-        <div class="opts" id="opts"></div>
+        <div class="opts" id="opts" role="radiogroup"></div>
         <div class="exp hide" id="exp"></div>
-        <div class="ctl">
-          <button id="prev">← Previous</button>
-          <button id="mark" class="acc">Mark for review</button>
-          <button id="clear">Clear response</button>
-          <button id="next" class="pri">Save &amp; next →</button>
-        </div>
+      </div>
+      <div class="actbar">
+        <div class="l"><button id="mark" class="vio">Mark for Review &amp; Next</button><button id="clear">Clear Response</button></div>
+        <div class="r"><button id="prev">Previous</button><button id="next" class="pri">Save &amp; Next</button></div>
       </div>
     </div>
-    <aside class="card pal" style="margin:0">
-      <h3 id="palh">Question palette</h3>
-      <div class="cnt" id="cnt"></div>
-      <div class="grid" id="grid"></div>
+    <aside class="card pal">
+      <div class="cand"><span class="av" id="cav"></span><div><b id="cname"></b><span id="cmob"></span></div></div>
       <div class="leg" id="leg"></div>
-      <button class="pri" id="submit" style="width:100%">Submit test</button>
+      <div class="palh"><b id="palh">Question palette</b><span id="cnt"></span></div>
+      <div class="grid" id="grid"></div>
+      <button class="pri" id="submit" style="width:100%">Submit Test</button>
       <button id="rvback" class="hide" style="width:100%;margin-top:8px">Back to results</button>
     </aside>
   </section>
@@ -233,10 +324,10 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13p
   <section id="result" class="hide">
     <div class="card">
       <h2 id="rname2">Result</h2>
-      <div class="mut" id="rsub"></div>
+      <p class="sub" id="rsub"></p>
       <div class="big" id="rbig"></div>
       <div id="rsync"></div>
-      <h3 style="margin-top:16px">Section-wise analysis</h3>
+      <h4 class="sh">Section-wise analysis</h4>
       <div class="tw"><table class="d" id="rsec"></table></div>
       <div class="ctl">
         <button class="pri" data-rv="all">Review all questions</button>
@@ -247,16 +338,19 @@ footer{max-width:1240px;margin:0 auto;padding:0 max(3vw,12px) 30px;font-size:13p
     </div>
     <div class="card">
       <h3>All your attempts</h3>
+      <p class="sub">Your complete score record across every test.</p>
       <div id="rhist"></div>
     </div>
   </section>
 </main>
 <footer>Independent practice site. Not affiliated with TGPRB/TSLPRB, Telangana Police or the Government of Telangana. Official information: <a href="https://www.tgprb.in" rel="noopener">tgprb.in</a> · <a href="privacy.html">Privacy</a></footer>
 
-<div class="modal hide" id="modal"><div class="card"><h3 id="mtitle">Submit test?</h3><p id="mtext"></p>
-<div class="ctl"><button class="pri" id="myes">Yes, submit</button><button id="mno">Continue test</button></div></div></div>
+<div class="modal hide" id="modal" role="dialog" aria-modal="true" aria-labelledby="mtitle"><div class="card"><h3 id="mtitle">Exam summary</h3><p class="sub" id="mtext"></p>
+<div class="tw" id="msum"></div><p class="mut" style="margin:12px 0 0">Once submitted, you cannot change your answers.</p>
+<div class="ctl" style="justify-content:flex-end"><button id="mno">Back to test</button><button class="pri" id="myes">Submit Test</button></div></div></div>
 
 <script src="config.js"></script>
+<script src="nav.js" defer></script>
 <script>
 (()=>{
 "use strict";
@@ -280,6 +374,9 @@ const TESTS=[
  ...FULL.map(([s])=>({id:"s-"+SHORT[s],name:s+" — sectional",desc:"25 questions from "+s+" only.",min:(s==="Arithmetic"||s==="Reasoning")?30:20,secs:[[s,25]]}))
 ];
 const testById=id=>TESTS.find(t=>t.id===id);
+const COL={"English":["#7c3aed","EN"],"Arithmetic":["#0e7490","AR"],"Reasoning":["#0f766e","RE"],"General Science":["#15803d","GS"],"Current Affairs":["#be123c","CA"],
+ "History":["#9a3412","HI"],"Geography":["#a16207","GE"],"Polity":["#4338ca","PO"],"Economy":["#047857","EC"],"Telangana Movement":["#c2410c","TM"]};
+const chipOf=t=>t.id==="full"?["#1e40af","FM"]:t.id==="mini"?["#0369a1","MM"]:t.id==="eng50"?["#6d28d9","EN"]:COL[t.secs[0][0]];
 const nQ=t=>t.secs.reduce((a,s)=>a+s[1],0);
 
 /* ---------- state ---------- */
@@ -289,7 +386,9 @@ let ATT=[];          // this user's attempts (local + server), oldest first
 let T=null;          // test being taken or reviewed
 let timer=null,reviewFilter="all",fromResult=false;
 
-function show(v){["loading","reg","dash","intro","exam","result"].forEach(k=>$(k).classList.toggle("hide",k!==v));window.scrollTo(0,0);
+let CUR="loading";
+function show(v){CUR=v;["loading","reg","dash","intro","exam","result"].forEach(k=>$(k).classList.toggle("hide",k!==v));window.scrollTo(0,0);
+  if(["intro","exam","result"].includes(v)&&!(history.state&&history.state.pc))history.pushState({pc:1},"");
   $("tm").classList.toggle("hide",!(v==="exam"&&T&&!T.done))}
 function fmt(s){s=Math.max(0,Math.round(s));const h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return h+":"+String(m).padStart(2,"0")+":"+String(x).padStart(2,"0")}
 function fmtMin(s){s=Math.round(s);const m=Math.floor(s/60),x=s%60;return m+"m "+String(x).padStart(2,"0")+"s"}
@@ -358,7 +457,7 @@ $("regform").addEventListener("submit",async e=>{
 async function enter(){
   loadMyAtts();
   $("who").classList.remove("hide");
-  $("who").innerHTML=`${esc(user.name)} · ${user.mobile.slice(0,2)}••••••${user.mobile.slice(-2)} <button id="logout" type="button">Change</button>`;
+  $("who").innerHTML=`<span class="av">${esc(user.name[0].toUpperCase())}</span><span class="nm">${esc(user.name.split(" ")[0])} · ${user.mobile.slice(0,2)}••••••${user.mobile.slice(-2)}</span><button id="logout" type="button">Change user</button>`;
   $("logout").onclick=logout;
   dash();
   try{await syncPending();const r=await pullHistory();if(!r.ok&&r.error==="name_mismatch"){alert("This mobile number is registered online under a different name ("+r.hint+"). Please register again with that name.");return logout()}}catch(e){}
@@ -401,19 +500,21 @@ function dash(){
   if(!user)return show("reg");
   const first=user.name.split(" ")[0];
   $("hi").textContent="Welcome, "+first;
-  $("hisub").textContent=`Mobile ${user.mobile}${user.district?" · "+user.district:""} · ${ATT.length} attempt${ATT.length===1?"":"s"} so far · question bank ${BANK.length.toLocaleString("en-IN")} questions`;
+  $("hisub").textContent=`Mobile ${user.mobile}${user.district?" · "+user.district+" district":""} · question bank of ${BANK.length.toLocaleString("en-IN")} questions`;
   const ed=new Date((CFG.examDate||"2026-12-20")+"T10:00:00+05:30"),days=Math.ceil((ed-Date.now())/864e5);
-  $("countdown").innerHTML=days>0?`PC prelims in <b>${days}</b> day${days===1?"":"s"}`:"";
+  $("countdown").innerHTML=days>0?`<b>${days}</b><span>day${days===1?"":"s"} to PC prelims</span>`:`<b>All the best</b><span>PC prelims</span>`;
+  const fm=ATT.filter(a=>a.test==="full"),pc=a=>a.max?100*a.score/a.max:0,seenN=seenMap().size;
+  $("qstats").innerHTML=`<div><b>${ATT.length}</b><span>tests taken</span></div><div><b>${fm.length?r1(Math.max(...fm.map(a=>a.score))):"—"}</b><span>best Full Mock / 200</span></div>
+   <div><b>${ATT.length?r1(ATT.reduce((x,a)=>x+pc(a),0)/ATT.length)+"%":"—"}</b><span>average score</span></div><div><b>${seenN.toLocaleString("en-IN")}</b><span>questions practised</span></div>`;
   const fl=Object.fromEntries(Object.keys(BYSEC).map(s=>[s,freshLeft(s)]));
   const tried=id=>ATT.filter(a=>a.test===id);
   $("tests").innerHTML=TESTS.map(t=>{
     const a=tried(t.id),best=a.length?Math.max(...a.map(x=>x.score)):null;
-    const fresh=t.secs.reduce((x,[s])=>x+Math.min(fl[s],nQ(t)),0);
-    const meta=`${nQ(t)} Qs · ${t.min} min${a.length?` · ${a.length} attempt${a.length>1?"s":""} · best ${r1(best)}`:""}`;
-    const fr=t.secs.length===1?`<span class="meta">${fl[t.secs[0][0]]} fresh questions left in ${t.secs[0][0]}</span>`:"";
-    return t.main?`<div class="test main"><div class="row"><div><h4>${t.name}</h4><p>${t.desc}</p><span class="meta">${meta}</span></div>
-      <button class="pri" data-t="${t.id}">Start Full Mock</button></div></div>`
-     :`<div class="test"><h4>${t.name}</h4><p>${t.desc}</p><span class="meta">${meta}</span>${fr}<button data-t="${t.id}">Start</button></div>`}).join("");
+    const [col,ab]=chipOf(t);
+    const pills=`<div class="pills"><span class="pill">${nQ(t)} questions</span><span class="pill">${t.min} min</span>${a.length?`<span class="pill">${a.length} attempt${a.length>1?"s":""}</span><span class="pill g">best ${r1(best)}/${nQ(t)}</span>`:""}${t.secs.length===1?`<span class="pill">${fl[t.secs[0][0]]} fresh left</span>`:""}</div>`;
+    return t.main?`<div class="test main"><span class="chip" style="background:${col}">${ab}</span><div class="tx"><h4>${t.name}</h4><p>${t.desc}</p>${pills}</div>
+      <button class="pri" data-t="${t.id}">Start Full Mock</button></div>`
+     :`<div class="test"><div class="top"><span class="chip" style="background:${col}">${ab}</span><h4>${t.name.replace(" — sectional","")}${t.secs.length===1&&t.id!=="eng50"?'<br><span class="mut" style="font-weight:400;font-size:13px">Sectional test</span>':""}</h4></div><p>${t.desc}</p>${pills}<button data-t="${t.id}">Start test</button></div>`}).join("");
   $("tests").querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>openIntro(b.dataset.t));
   const saved=LS.get(curKey(),null);
   if(saved&&!saved.done&&saved.ids&&saved.ids.every(id=>BYID[id])){
@@ -468,14 +569,14 @@ function histHTML(p){
    <div><b>${uniq.size.toLocaleString("en-IN")}</b><span>different questions practised</span></div>
   </div>`;
   if(n>=2)h+=trendSVG(list.map(pct));
-  h+=`<h3 style="margin-top:14px">Attempt history</h3><div class="tw"><table class="d"><thead><tr>
+  h+=`<h4 class="sh">Attempt history</h4><div class="tw"><table class="d"><thead><tr>
    <th class="n">#</th><th>Date &amp; time</th><th>Test</th><th class="n">Qs</th><th class="n">Attempted</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Skipped</th>
    <th class="n">Score</th><th class="n">Score %</th><th class="n">Accuracy</th><th class="n">Time taken</th><th></th></tr></thead><tbody>`+
    [...list].reverse().map(a=>{const no=ATT.indexOf(a)+1;return `<tr${a===best&&n>1?' class="best" title="Best attempt"':""}><td class="n">${no}</td><td>${fmtDate(a.at)}</td><td>${esc(a.testName||a.test)}</td>
    <td class="n">${a.n}</td><td class="n">${a.c+a.w}</td><td class="n">${a.c}</td><td class="n">${a.w}</td><td class="n">${a.n-a.c-a.w}</td>
    <td class="n"><b>${r1(a.score)}</b> / ${a.max}</td><td class="n">${r1(pct(a))}%</td><td class="n">${a.c+a.w?Math.round(100*a.c/(a.c+a.w)):0}%</td>
    <td class="n">${fmtMin(a.time)} / ${Math.round(a.allowed/60)}m</td><td>${canReview(a)?`<button type="button" data-rva="${esc(a.id)}">Review</button>`:""}</td></tr>`}).join("")+"</tbody></table></div>";
-  h+=`<h3 style="margin-top:16px">Subject strength (all attempts shown above)</h3><div class="tw"><table class="d"><thead><tr><th>Subject</th><th class="n">Questions</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Accuracy</th><th class="n">Net score</th><th style="width:22%"></th><th></th></tr></thead><tbody>`+
+  h+=`<h4 class="sh">Subject strength (all attempts shown above)</h4><div class="tw"><table class="d"><thead><tr><th>Subject</th><th class="n">Questions</th><th class="n">Correct</th><th class="n">Wrong</th><th class="n">Accuracy</th><th class="n">Net score</th><th style="width:22%"></th><th></th></tr></thead><tbody>`+
    srows.sort((a,b)=>FULL.findIndex(x=>x[0]===a.s)-FULL.findIndex(x=>x[0]===b.s)).map(r=>`<tr><td>${esc(r.s)}</td><td class="n">${r.n}</td><td class="n">${r.c}</td><td class="n">${r.w}</td><td class="n">${Math.round(r.acc)}%</td><td class="n">${Math.round(r.net)}%</td>
    <td><div class="bar ${r.net<40?"b":r.net<65?"w":""}"><i style="width:${Math.max(0,Math.min(100,r.net))}%"></i></div></td>
    <td>${weak.has(r.s)?'<span class="tag weak">Focus here</span>':strong.has(r.s)?'<span class="tag strong">Strong</span>':""}</td></tr>`).join("")+"</tbody></table></div>"+
@@ -515,8 +616,9 @@ function openIntro(tid){
   $("irules").innerHTML=`<div><b>${nQ(t)}</b>questions</div><div><b>${t.min} min</b>time</div><div><b>+1</b>correct</div><div><b>−0.2</b>wrong</div><div><b>${nQ(t)}</b>maximum marks</div>`;
   let i=0;$("isecs").innerHTML=`<thead><tr><th>Subject</th><th class="n">Questions</th><th class="n">Q. numbers</th><th class="n">Fresh questions available</th></tr></thead><tbody>`+
    t.secs.map(([s,n])=>{const a=i+1;i+=n;return `<tr><td>${s}</td><td class="n">${n}</td><td class="n">${a}–${i}</td><td class="n">${freshLeft(s)}</td></tr>`}).join("")+"</tbody>";
+  $("iok").checked=false;$("istart").disabled=true;
   show("intro")}
-$("iback").onclick=dash;
+$("iback").onclick=dash;$("iok").onchange=()=>{$("istart").disabled=!$("iok").checked};
 $("istart").onclick=()=>{if(!user)return show("reg");T=newTest(pendingTid);LS.del(curKey());startExam()};
 
 /* ---------- exam ---------- */
@@ -530,50 +632,68 @@ function startExam(){
 function tick(){if(!T||T.done||T.review)return;T.left--;$("tm").textContent=fmt(T.left);$("tm").classList.toggle("low",T.left<600);
   if(T.left<=0){finish();return}if(T.left%10===0)saveT()}
 function tabs(){
-  $("tabs").innerHTML=T.secs.length<2?"":T.secs.map((s,k)=>`<button type="button" data-k="${k}" class="${secOf(T.cur)===k?"on":""}">${s[0]} (${s[1]+1}–${s[2]+1})</button>`).join("");
-  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(T.secs[+b.dataset.k][1]))}
+  $("tabs").innerHTML=T.secs.length<2?"":T.secs.map((s,k)=>{const n=s[2]-s[1]+1,ans=T.ans.slice(s[1],s[2]+1).filter(Boolean).length;
+    return `<button type="button" role="tab" data-k="${k}" class="${secOf(T.cur)===k?"on":""}" aria-selected="${secOf(T.cur)===k}">${s[0]}<small>${T.done?n:ans+"/"+n}</small></button>`}).join("");
+  $("tabs").querySelectorAll("button").forEach(b=>b.onclick=()=>go(T.secs[+b.dataset.k][1]));
+  const on=$("tabs").querySelector(".on");if(on)on.scrollIntoView({block:"nearest",inline:"nearest"})}
+function stOf(i){return T.ans[i]&&T.rev[i]?"am":T.rev[i]?"mr":T.ans[i]?"an":T.vis[i]?"na":"nv"}
 function render(){
-  const i=T.cur,q=QQ(i),N=T.ids.length;T.vis[i]=true;
-  $("qno").textContent="Question "+(i+1)+" of "+N;$("qsec").textContent=q.s;
+  const i=T.cur,q=QQ(i),N=T.ids.length;if(!T.done)T.vis[i]=true;
+  const k=secOf(i),sec=T.secs[k];
+  $("ename").textContent=T.name;$("esec").textContent=T.done?"Answer review":`Section: ${sec[0]}`;
+  $("qno").textContent="Question No. "+(i+1);$("qsec").textContent=q.s;
   $("qbody").innerHTML=q.q;
   $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(T.done){if(j===q.a)c+=" right";else if(T.ans[i]===j+1)c+=" wrong"}else if(T.ans[i]===j+1)c+=" sel";
-    return `<button type="button" class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
+    return `<button type="button" role="radio" aria-checked="${T.ans[i]===j+1}" class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
   if(!T.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{T.ans[i]=+b.dataset.j;saveT();render()});
   $("exp").classList.toggle("hide",!T.done);
   if(T.done){const u=T.ans[i],ok=u===q.a+1;
-    let h=`<p><b>Answer: (${q.a+1})</b> ${u?(ok?"— you got it right (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</p>`;
+    let h=`<p><b>Correct answer: (${q.a+1})</b> ${u?(ok?"— your answer is correct (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</p>`;
     if(u&&!ok&&q.w&&q.w[u-1])h+=`<p><b>Why (${u}) is wrong:</b> ${q.w[u-1].replace(/^[✔⚡]\s*/,"")}</p>`;
     if(q.w&&q.w[q.a])h+=`<p><b>Explanation:</b> ${q.w[q.a].replace(/^[✔⚡]\s*/,"")}</p>`;
     $("exp").innerHTML=h}
   $("mark").classList.toggle("hide",T.done);$("clear").classList.toggle("hide",T.done);
   $("submit").classList.toggle("hide",T.done);$("rvback").classList.toggle("hide",!T.done);
-  $("mark").textContent=T.rev[i]?"Unmark review":"Mark for review";
-  $("next").textContent=T.done?"Next →":"Save & next →";
-  $("palh").textContent=T.done?"Answer review":"Question palette";
-  $("leg").innerHTML=T.done?'<span><i style="background:var(--ok)"></i>Correct</span><span><i style="background:var(--bad)"></i>Wrong</span><span><i style="border:1px solid var(--line)"></i>Not attempted</span>'
-   :'<span><i style="background:var(--ans)"></i>Answered</span><span><i style="background:var(--rev)"></i>Marked</span><span><i style="border:1px solid var(--bad)"></i>Not answered</span><span><i style="border:1px solid var(--line)"></i>Not visited</span>';
+  $("mark").textContent=T.rev[i]?"Unmark & Next":"Mark for Review & Next";
+  $("next").textContent=T.done?"Next":"Save & Next";
+  $("prev").disabled=i===0;
+  $("cav").textContent=(user.name[0]||"?").toUpperCase();$("cname").textContent=user.name;$("cmob").textContent="Mobile "+user.mobile.slice(0,2)+"••••••"+user.mobile.slice(-2);
   tabs();pal();saveT()}
 function inFilter(i){const q=QQ(i);return reviewFilter==="all"||(reviewFilter==="wrong"&&T.ans[i]&&T.ans[i]!==q.a+1)||(reviewFilter==="skip"&&!T.ans[i])}
 function pal(){
-  const N=T.ids.length,idx=[...Array(N).keys()].filter(i=>!T.done||inFilter(i));
-  $("grid").innerHTML=idx.map(i=>{const c=[];if(T.done){c.push(!T.ans[i]?"":T.ans[i]===QQ(i).a+1?"ok":"no")}else{if(T.ans[i])c.push("a");if(T.rev[i])c.push("r");if(T.vis[i])c.push("v")}
-    if(i===T.cur)c.push("cur");return `<button type="button" class="${c.join(" ")}" data-i="${i}">${i+1}</button>`}).join("");
-  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i));
-  const a=T.ans.filter(Boolean).length,r=T.rev.filter(Boolean).length;
-  $("cnt").textContent=T.done?`Showing ${idx.length} question${idx.length===1?"":"s"}`:`Answered ${a} · Not answered ${N-a} · Marked ${r}`}
+  const N=T.ids.length;
+  if(T.done){
+    const idx=[...Array(N).keys()].filter(inFilter);
+    const c=T.ids.filter((id,i)=>T.ans[i]===BYID[id].a+1).length,w=T.ids.filter((id,i)=>T.ans[i]&&T.ans[i]!==BYID[id].a+1).length;
+    $("leg").innerHTML=`<span><i class="ps ok">${c}</i>Correct</span><span><i class="ps no">${w}</i>Wrong</span><span><i class="ps nv">${N-c-w}</i>Not attempted</span>`;
+    $("palh").textContent=reviewFilter==="wrong"?"Wrong answers":reviewFilter==="skip"?"Not attempted":"All questions";$("cnt").textContent=idx.length+" shown";
+    $("grid").innerHTML=idx.map(i=>`<button type="button" class="ps ${!T.ans[i]?"nv":T.ans[i]===QQ(i).a+1?"ok":"no"}${i===T.cur?" cur":""}" data-i="${i}">${i+1}</button>`).join("");
+  }else{
+    const cnt={nv:0,na:0,an:0,mr:0,am:0};for(let i=0;i<N;i++)cnt[stOf(i)]++;
+    $("leg").innerHTML=`<span><i class="ps an">${cnt.an}</i>Answered</span><span><i class="ps na">${cnt.na}</i>Not answered</span><span><i class="ps nv">${cnt.nv}</i>Not visited</span><span><i class="ps mr">${cnt.mr}</i>Marked for review</span><span class="w"><i class="ps am">${cnt.am}</i>Answered &amp; marked for review</span>`;
+    const sec=T.secs[secOf(T.cur)];
+    $("palh").textContent=T.secs.length>1?sec[0]:"Question palette";$("cnt").textContent=T.secs.length>1?`Q ${sec[1]+1}–${sec[2]+1}`:"";
+    const idx=[];for(let i=sec[1];i<=sec[2];i++)idx.push(i);
+    $("grid").innerHTML=idx.map(i=>`<button type="button" class="ps ${stOf(i)}${i===T.cur?" cur":""}" data-i="${i}" aria-label="Question ${i+1}">${i+1}</button>`).join("");
+  }
+  $("grid").querySelectorAll("button").forEach(b=>b.onclick=()=>go(+b.dataset.i))}
 function go(i){
   const N=T.ids.length;i=Math.max(0,Math.min(N-1,i));
   if(T.done&&reviewFilter!=="all"){ // step through the filtered set only
     const idx=[...Array(N).keys()].filter(inFilter);if(!idx.length)return;
     if(!inFilter(i)){const fwd=i>=T.cur;i=fwd?(idx.find(x=>x>T.cur)??T.cur):([...idx].reverse().find(x=>x<T.cur)??T.cur)}}
-  T.cur=i;render();window.scrollTo({top:0})}
+  T.cur=i;render();if(innerWidth<900)window.scrollTo({top:0})}
 $("prev").onclick=()=>go(T.cur-1);$("next").onclick=()=>go(T.cur+1);
 $("clear").onclick=()=>{T.ans[T.cur]=0;render()};
-$("mark").onclick=()=>{T.rev[T.cur]=!T.rev[T.cur];if(!T.rev[T.cur])render();else go(T.cur+1)};
-$("submit").onclick=()=>{const N=T.ids.length,a=T.ans.filter(Boolean).length,m=T.rev.filter(Boolean).length;
-  $("mtitle").textContent="Submit test?";
-  $("mtext").textContent=`You have answered ${a} of ${N} questions${m?` (${m} marked for review)`:""}, with ${fmt(T.left)} left. After submitting you cannot change answers.`;
-  $("modal").classList.remove("hide")};
+$("mark").onclick=()=>{T.rev[T.cur]=!T.rev[T.cur];if(T.cur<T.ids.length-1)go(T.cur+1);else render()};
+$("submit").onclick=()=>{
+  $("mtext").textContent=`${T.name} · time left ${fmt(T.left)}`;
+  const rows=T.secs.map(([s,a,b])=>{const c={nv:0,na:0,an:0,mr:0,am:0};for(let i=a;i<=b;i++)c[stOf(i)]++;return [s,b-a+1,c]});
+  const tot=rows.reduce((t,[,n,c])=>{t.n+=n;for(const k in c)t[k]+=c[k];return t},{n:0,nv:0,na:0,an:0,mr:0,am:0});
+  $("msum").innerHTML=`<table class="d"><thead><tr><th>Section</th><th class="n">Questions</th><th class="n">Answered</th><th class="n">Not answered</th><th class="n">Marked</th><th class="n">Answered &amp; marked</th><th class="n">Not visited</th></tr></thead><tbody>`+
+   rows.map(([s,n,c])=>`<tr><td>${s}</td><td class="n">${n}</td><td class="n">${c.an}</td><td class="n">${c.na}</td><td class="n">${c.mr}</td><td class="n">${c.am}</td><td class="n">${c.nv}</td></tr>`).join("")+
+   (rows.length>1?`<tr class="tot"><td>Total</td><td class="n">${tot.n}</td><td class="n">${tot.an}</td><td class="n">${tot.na}</td><td class="n">${tot.mr}</td><td class="n">${tot.am}</td><td class="n">${tot.nv}</td></tr>`:"")+"</tbody></table>";
+  $("modal").classList.remove("hide");$("mno").focus()};
 $("mno").onclick=()=>$("modal").classList.add("hide");
 $("myes").onclick=()=>{$("modal").classList.add("hide");finish()};
 $("rvback").onclick=()=>{if(fromResult)show("result");else dash()};
@@ -630,11 +750,43 @@ function reviewPast(id){
   result(a);$("rsync").innerHTML="";}
 
 /* ---------- boot ---------- */
+/* ---------- Menu / Home / Back (shared nav.js calls these) ---------- */
+const taking=()=>CUR==="exam"&&T&&!T.done;
+function leaveExam(){if(!taking())return true;
+  if(!confirm("Leave this test? Your answers and the remaining time are saved on this device — you can resume from the home screen."))return false;
+  clearInterval(timer);saveT();return true}
+function appBack(){ // returns false if the person chose to stay
+  if(CUR==="exam"){if(T&&T.done){if(fromResult)show("result");else dash();return true}if(!leaveExam())return false;dash();return true}
+  if(CUR==="intro"||CUR==="result"){dash();return true}
+  return true}
+function goHome(){if(!leaveExam())return;if(user)dash();else show("reg")}
+window.PCNAV={
+  home:goHome,
+  back(){if(["intro","exam","result"].includes(CUR)){appBack();return}
+    const ref=document.referrer?new URL(document.referrer):null;
+    if(ref&&ref.origin===location.origin&&ref.pathname!==location.pathname&&history.length>1)history.back();
+    else window.scrollTo({top:0,behavior:"smooth"})},
+  guard:()=>leaveExam()};
+window.addEventListener("popstate",()=>{
+  if(!["intro","exam","result"].includes(CUR))return;
+  const ok=appBack();
+  if(!ok||["intro","exam","result"].includes(CUR))history.pushState({pc:1},"")});
+function route(){
+  const h=decodeURIComponent(location.hash.slice(1));if(!h||!BANK.length)return;
+  history.replaceState(history.state,"",location.pathname+location.search);
+  if(!user){show("reg");return}
+  if(!leaveExam())return;
+  const m=h.match(/^test=(.+)$/);
+  if(m&&testById(m[1])){dash();openIntro(m[1]);return}
+  dash();
+  const el=$(h==="record"?"record":h==="tests"?"tests-card":"");if(el)setTimeout(()=>el.scrollIntoView({behavior:"smooth",block:"start"}),60)}
+window.addEventListener("hashchange",route);
+
 async function boot(){
   try{const r=await fetch("bank.json");const b=await r.json();BANK=b.q}
   catch(e){$("loading").textContent="Could not load the question bank. Check your connection and reload.";return}
   for(const q of BANK){BYID[q.id]=q;(BYSEC[q.s]||(BYSEC[q.s]=[])).push(q)}
-  if(user&&user.mobile&&user.name)await enter();else show("reg");
+  if(user&&user.mobile&&user.name){await enter();route()}else show("reg");
 }
 window.addEventListener("online",()=>{if(user)syncPending()});
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});

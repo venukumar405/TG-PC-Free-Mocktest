@@ -208,4 +208,5 @@ document.getElementById("bq").oninput=e=>{const q=e.target.value.trim().toLowerC
  document.querySelectorAll(".bk").forEach(s=>{let any=false;s.querySelectorAll("tbody tr").forEach(r=>{const ok=!q||r.textContent.toLowerCase().includes(q);r.classList.toggle("hide",!ok);if(ok)any=true});s.classList.toggle("hide",!any)})};
 document.querySelector(".pbtn").onclick=()=>{document.querySelectorAll("details").forEach(d=>d.open=true);window.print()};
 </script>
+<script src="nav.js"></script>
 </body></html>
