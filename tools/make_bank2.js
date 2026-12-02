@@ -5,6 +5,11 @@
 const fs = require("fs"), crypto = require("crypto");
 const GEN = require("./gen.js");
 const ATOMS = require("./atoms.js");
+const TEP = GEN.setTE(require("./te_load.js")()); if (TEP.length) { console.error("Telugu table problems:", TEP); process.exit(1); }
+GEN.setTED(require("./te_ar.js"));
+const TE_STATIC = require("./te_static.js"), TE_ATOM = require("./te_atoms.js");
+let teCount = {};
+const teAdd = sec => { teCount[sec] = (teCount[sec] || 0) + 1; };
 const h = (s, n = 10) => crypto.createHash("sha1").update(s).digest("hex").slice(0, n);
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 const norm = s => String(s).replace(/<[^>]+>/g, " ").replace(/&[a-z]+;/g, " ").replace(/[^a-z0-9ఀ-౿]+/gi, " ").trim().toLowerCase();
@@ -23,10 +28,13 @@ const SECTIONS = {
 };
 // one-step / too-easy templates removed
 const EASY = new Set(["a1.1","a1.6","a3.0","a4.0","a5.0","a7.0","a8.0","a9.0","a11.3","a12.3",
-  "r2.3","r3.0","r4.2","r4.3","r5.3"]);
+  "r2.3","r3.0","r4.2","r4.3","r5.3",
+  // v4 (harder): more one-formula templates out
+  "a2.0","a2.2","a9.1","a10.0","a10.2","a11.0","a11.2","a12.0","a12.1","a12.2",
+  "r1.0","r1.2","r2.0","r3.2","r4.0","r4.4","r6.4"]);
 // questions per generator key (hard "h" templates get more)
 const PER = { "English": 40, "Arithmetic": 6, "Reasoning": 11, "Current Affairs": 34, "Economy": 42 };
-const PER_GS = 32, PER_H = 9;
+const PER_GS = 32, PER_H = 16;
 const KEYCAP = { "e1.0": 110, "e1.1": 90 };
 const ATOM_PER_TOPIC = 22;
 
@@ -38,13 +46,15 @@ const add = (sec, item, sig) => { if (sigs.has(sig)) return false; sigs.add(sig)
 const ROWS = [];
 for (const [tk, t] of Object.entries(GEN.TABLES)) for (const r of t.rows) { const nm = norm(String(r[0]).replace(/<[^>]+>/g, "")); if (nm.length >= 8) ROWS.push([tk + "|" + r[0], nm]); }
 const tagFacts = text => { const t = " " + norm(text) + " "; return ROWS.filter(([, nm]) => t.includes(" " + nm + " ")).map(([k]) => h(k, 6)); };
-for (const q of JSON.parse(fs.readFileSync(__dirname + "/static_q.json", "utf8"))) {
+for (const [qi, q] of JSON.parse(fs.readFileSync(__dirname + "/static_q.json", "utf8")).entries()) {
   const sig = norm(q.q) + "|" + norm(q.o[q.a]);
   const w = q.o.map((_, j) => j === q.a ? "✔ " + q.x : "");
+  const tq = TE_STATIC[qi];
   const f = tagFacts(q.q + " " + q.o.join(" "));
   const it = { id: h("hw|" + sig), s: q.s, q: q.q, o: q.o, a: q.a, w, k: "hw." + q.src, g: "hw:" + h(sig, 6) };
   if (f.length) it.f = f;
-  if (add(q.s, it, sig)) stats[q.s].handwritten = (stats[q.s].handwritten || 0) + 1;
+  if (tq && q.s !== "English") { it.t = { q: tq.q, o: tq.o || q.o, w: q.o.map((_, j) => j === q.a ? "✔ " + tq.x : "") }; }
+  if (add(q.s, it, sig)) { stats[q.s].handwritten = (stats[q.s].handwritten || 0) + 1; if (it.t) teAdd(q.s); }
 }
 
 /* 2. generated questions */
@@ -58,7 +68,7 @@ for (const [sec, test] of Object.entries(SECTIONS)) {
     let n = 0, seed = h(k).split("").reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
     for (let t = 0; t < cap * 40 && n < cap; t++) {
       seed = (seed * 1103515245 + 12345) >>> 0;
-      const q = GEN.build(k, seed); if (!q) continue;
+      const q = GEN.build(k, seed, sec !== "English"); if (!q) continue;
       const stemTxt = q.q + " " + (q.f || "");
       const sig = norm(stemTxt) + "|" + norm(q.o[q.a]);
       const html = !!q.h;
@@ -68,7 +78,10 @@ for (const [sec, test] of Object.entries(SECTIONS)) {
       const w = hard ? q.w.map((x, j) => j === q.a ? esc(x) : "") : q.w.map(esc);
       const it = { id: h(k + "|" + sig), s: sec, q: stem, o: q.o.map(o => html ? o : esc(o)), a: q.a, w, k, g: k };
       if (q.fk && q.fk.length) it._fk = q.fk;
-      if (add(sec, it, sig)) { n++; made++; }
+      if (q.te) { const T = q.te, tf = T.f || q.f;
+        const tw = T.w ? (hard ? T.w.map((x, j) => j === q.a ? esc(x) : "") : T.w.map(esc)) : q.o.map((_, j) => j === q.a ? esc(T.ex) : "");
+        it.t = { q: `<p class="st">${esc(T.q)}</p>` + (tf ? `<div class="fig">${tf}</div>` : ""), o: T.o.map(o => html ? o : esc(o)), w: tw }; }
+      if (add(sec, it, sig)) { n++; made++; if (it.t) teAdd(sec); }
     }
   }
   stats[sec].generated = made; stats[sec].keys = keys.length;
@@ -80,8 +93,14 @@ const subTxt = s => s.length === 3 ? "1, 2 and 3" : s.length === 2 ? `${s[0] + 1
 function mkR(seed){ let s = seed >>> 0 || 1; const f = () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; };
   const r = { f, i: (a, b) => a + Math.floor(f() * (b - a + 1)), p: a => a[Math.floor(f() * a.length)], sh: a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(f() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; } };
   return r; }
+const subTxtTe = s => s.length === 3 ? "1, 2, 3" : s.length === 2 ? `${s[0] + 1}, ${s[1] + 1} మాత్రమే` : `${s[0] + 1} మాత్రమే`;
+const OPT_TE = {"1 only":"1 మాత్రమే", "2 only":"2 మాత్రమే", "Both 1 and 2":"1, 2 రెండూ", "Neither 1 nor 2":"1 గానీ 2 గానీ కాదు",
+  "None":"ఏదీ కాదు", "Only one":"ఒక్కటి మాత్రమే", "Only two":"రెండు మాత్రమే", "Only three":"మూడు మాత్రమే", "All three":"మూడూ", "All four":"నాలుగూ"};
+let atomTe = 0;
 for (const tp of ATOMS) {
   const r = mkR(parseInt(h(tp.id, 8), 16)); let n = 0;
+  const TX = TE_ATOM(tp.s, tp.id); // {C:[English corrections], te:{t, T, F, C}}
+  if (!TX) { console.error("no Telugu/corrections for statement topic", tp.s, tp.id); process.exit(1); }
   for (let t = 0; t < 600 && n < ATOM_PER_TOPIC; t++) {
     const roll = r.f(), four = roll < .2, two = roll >= .2 && roll < .6;
     const size = four ? 4 : two ? 2 : 3, nt = four ? r.p([0, 1, 2, 2, 3, 3, 4]) : two ? r.p([0, 1, 1, 2]) : r.p([1, 1, 2, 2, 2, 3]);
@@ -91,30 +110,39 @@ for (const tp of ATOMS) {
     const ti = items.map(([x, ok]) => ok ? tp.T.indexOf(x) : tp.F.indexOf(x)), dup = items.some(([, ok], i) => items.some(([, ok2], j) => j !== i && ok !== ok2 && ti[i] === ti[j]));
     if (dup && r.f() < .7) continue;
     const list = items.map(([x], i) => `<p>${i + 1}. ${esc(x)}</p>`).join("");
-    const expl = "✔ " + items.map(([x, ok], i) => `Statement ${i + 1} is ${ok ? "correct" : "incorrect"}`).join("; ") + ".";
-    let opts, a;
+    const listTe = items.map(([, ok], i) => `<p>${i + 1}. ${esc(ok ? TX.te.T[ti[i]] : TX.te.F[ti[i]])}</p>`).join("");
+    // explanation: every statement, with the correct fact for each wrong one
+    const expl = "✔ " + items.map(([x, ok], i) => ok ? `<b>${i + 1}. Correct ✔</b> — ${esc(x)}` : `<b>${i + 1}. Wrong ✘</b> — ${esc(TX.C[ti[i]])}`).join("<br>");
+    const explTe = "✔ " + items.map(([, ok], i) => ok ? `<b>${i + 1}. సరైనది ✔</b> — ${esc(TX.te.T[ti[i]])}` : `<b>${i + 1}. తప్పు ✘</b> — ${esc(TX.te.C[ti[i]])}`).join("<br>");
+    let opts, optsTe, a, stem, stemTe;
+    const head = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p>`, headTe = `<p class="st">${esc(TX.te.t)} గురించి కింది ప్రవచనాలను పరిశీలించండి:</p>`;
+    const WHICH = "Which of the statements given above is/are correct?", WHICH_TE = "పై ప్రవచనాల్లో సరైనది/సరైనవి ఏవి?";
     if (two) { // 1 only / 2 only / both / neither
       opts = ["1 only", "2 only", "Both 1 and 2", "Neither 1 nor 2"];
       a = items[0][1] && items[1][1] ? 2 : items[0][1] ? 0 : items[1][1] ? 1 : 3;
-      var stem = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p><div class="fig"><div class="sl">${list}</div><p class="ca">Which of the statements given above is/are correct?</p></div>`;
+      stem = `${head}<div class="fig"><div class="sl">${list}</div><p class="ca">${WHICH}</p></div>`;
+      stemTe = `${headTe}<div class="fig"><div class="sl">${listTe}</div><p class="ca">${WHICH_TE}</p></div>`;
+      optsTe = opts.map(o => OPT_TE[o]);
     } else if (four || r.f() < .45) { // how many are correct
       const lab = c => c === 0 ? "None" : c === size ? (size === 3 ? "All three" : "All four") : ["", "Only one", "Only two", "Only three"][c];
       const pool = size === 3 ? [0, 1, 2, 3] : [1, 2, 3, 4];
       if (!pool.includes(nt)) continue;
-      opts = pool.map(lab); a = pool.indexOf(nt);
-      const stemQ = `How many of the statements given above are correct?`;
-      var stem = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p><div class="fig"><div class="sl">${list}</div><p class="ca">${stemQ}</p></div>`;
+      opts = pool.map(lab); a = pool.indexOf(nt); optsTe = opts.map(o => OPT_TE[o]);
+      stem = `${head}<div class="fig"><div class="sl">${list}</div><p class="ca">How many of the statements given above are correct?</p></div>`;
+      stemTe = `${headTe}<div class="fig"><div class="sl">${listTe}</div><p class="ca">పై ప్రవచనాల్లో ఎన్ని సరైనవి?</p></div>`;
     } else {
       const ans = items.map(([, ok], i) => ok ? i : -1).filter(i => i >= 0);
       const others = r.sh(SUBS.filter(s => s.join() !== ans.join())).slice(0, 3);
-      const all = r.sh([ans].concat(others)); opts = all.map(subTxt); a = all.findIndex(s => s.join() === ans.join());
-      var stem = `<p class="st">Consider the following statements about ${esc(tp.t)}:</p><div class="fig"><div class="sl">${list}</div><p class="ca">Which of the statements given above is/are correct?</p></div>`;
+      const all = r.sh([ans].concat(others)); opts = all.map(subTxt); optsTe = all.map(subTxtTe); a = all.findIndex(s => s.join() === ans.join());
+      stem = `${head}<div class="fig"><div class="sl">${list}</div><p class="ca">${WHICH}</p></div>`;
+      stemTe = `${headTe}<div class="fig"><div class="sl">${listTe}</div><p class="ca">${WHICH_TE}</p></div>`;
     }
     const sig = norm(stem) + "|" + opts[a];
     // a statement and its contradiction (same position in the T and F lists) are the same fact
-    const _st = items.map(([x, ok]) => tp.id + ":" + (ok ? tp.T.indexOf(x) : tp.F.indexOf(x)));
-    const it = { id: h("atom|" + sig), s: tp.s, q: stem, o: opts, a, w: opts.map((_, j) => j === a ? expl : ""), k: "s." + tp.id, g: "s." + tp.id, _st };
-    if (add(tp.s, it, sig)) { n++; stats[tp.s].concept = (stats[tp.s].concept || 0) + 1; }
+    const _st = items.map(([x, ok]) => tp.s + ":" + tp.id + ":" + (ok ? tp.T.indexOf(x) : tp.F.indexOf(x)));
+    const it = { id: h("atom|" + sig), s: tp.s, q: stem, o: opts, a, w: opts.map((_, j) => j === a ? expl : ""), k: "s." + tp.id, g: "s." + tp.id, _st,
+      t: { q: stemTe, o: optsTe, w: opts.map((_, j) => j === a ? explTe : "") } };
+    if (add(tp.s, it, sig)) { n++; stats[tp.s].concept = (stats[tp.s].concept || 0) + 1; teAdd(tp.s); }
   }
 }
 
@@ -191,5 +219,10 @@ for (const q of bank) { if (q.o.length !== 4 || q.a < 0 || q.a > 3 || new Set(q.
 const order = Object.keys(SECTIONS);
 console.table(Object.fromEntries(order.map(s => [s, stats[s]])));
 fs.mkdirSync(__dirname + "/../site", { recursive: true });
-fs.writeFileSync(__dirname + "/../site/bank.json", JSON.stringify({ v: 2, built: new Date().toISOString().slice(0, 10), sections: order, q: bank }));
+const TE = {}; for (const q of bank) if (q.t) { TE[q.id] = q.t; delete q.t; }
+const built = new Date().toISOString().slice(0, 10);
+fs.writeFileSync(__dirname + "/../site/bank.json", JSON.stringify({ v: 3, built, sections: order, q: bank }));
+fs.writeFileSync(__dirname + "/../site/bank_te.json", JSON.stringify({ v: 3, built, t: TE }));
+console.log("bank_te", Object.keys(TE).length, "bytes", fs.statSync(__dirname + "/../site/bank_te.json").size);
+console.log("telugu", JSON.stringify(teCount));
 console.log("bank", bank.length, "bytes", fs.statSync(__dirname + "/../site/bank.json").size);

@@ -18,7 +18,10 @@
 --ok:#15803d;--bad:#b91c1c;--rev:#6d28d9;--warn:#b45309;--ans:#15803d;--soft:light-dark(#f1f4fa,#18223a);
 --sh:0 1px 2px rgba(16,24,40,.05),0 4px 14px rgba(16,24,40,.05)}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+@font-face{font-family:"PC Telugu";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/noto-sans-telugu-400.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+@font-face{font-family:"PC Telugu";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/noto-sans-telugu-600.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+@font-face{font-family:"PC Telugu";font-style:normal;font-weight:700;font-display:swap;src:url(fonts/noto-sans-telugu-700.woff2) format("woff2");unicode-range:U+0C00-0C7F,U+200C-200D,U+25CC}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"PC Telugu","Noto Sans",sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 header{background:var(--hdr);color:#fff;padding:10px max(3vw,14px);display:flex;align-items:center;gap:14px;flex-wrap:wrap;position:sticky;top:0;z-index:5;box-shadow:0 2px 10px rgba(15,35,80,.2)}
 .brand{display:flex;align-items:center;gap:10px;flex:1;min-width:0}
 .brand .lg{width:36px;height:36px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1e40af);display:grid;place-items:center;font:800 13px/1 system-ui;letter-spacing:.02em;flex:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.2)}
@@ -116,6 +119,23 @@ h4.sh{margin:20px 0 8px;font-size:15px}
 .rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin:16px 0}
 .rules div{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--soft);font-size:13px;color:var(--mut)}.rules b{display:block;font-size:23px;color:var(--prit)}
 ul.ins{padding-left:20px;margin:14px 0;color:var(--mut);font-size:14.5px}ul.ins li{margin:4px 0}
+/* language */
+.langs{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin:10px 0 6px}
+.langs label{display:flex;gap:12px;align-items:flex-start;border:1.5px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;background:var(--card)}
+.langs label:has(input:checked){border-color:var(--pri);background:light-dark(#eef3ff,#16244a)}
+.langs input{margin-top:4px;accent-color:var(--pri);width:18px;height:18px}
+.langs b{display:block;font-size:16px}.langs small{display:block;color:var(--mut);font-size:13px;margin-top:2px}
+.te,.te *{font-family:system-ui,-apple-system,"Segoe UI",Roboto,"PC Telugu","Noto Sans Telugu","Nirmala UI","Gautami",sans-serif}
+#qbody.te,#opts.te,.exp.te{line-height:1.75}
+.vin{display:inline-flex;align-items:center;gap:6px;font-size:13px;color:var(--mut)}
+.vin select{padding:3px 8px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);font-size:13.5px;min-height:30px}
+.vin select:disabled{opacity:.6}
+@media(max-width:560px){.vin>span{display:none}.qhead{flex-wrap:wrap}}
+.qmeta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:flex-end}
+.exp .ans{font-size:15px}.exp .ans .ot{font-weight:600}
+.exp .exb{margin-top:10px;padding:10px 12px;border-radius:10px;background:var(--soft);border-left:4px solid var(--ok)}
+.exp .exb.why{border-left-color:var(--bad)}
+.exp .exb b.h{display:block;margin-bottom:4px}
 /* exam */
 .exam{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px;align-items:start}
 .tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:10px}.tabs button{flex:none;font-size:13px;min-height:36px;padding:6px 12px;border-radius:99px}
@@ -280,14 +300,20 @@ ol.ins{padding-left:22px;margin:8px 0;color:var(--ink);font-size:14.5px}ol.ins l
     <p class="sub" id="isub"></p>
     <div class="rules" id="irules"></div>
     <div class="tw"><table class="d" id="isecs"></table></div>
+    <h4 class="sh">Question paper language · ప్రశ్నపత్రం భాష</h4>
+    <div class="langs" id="ilang" role="radiogroup" aria-label="Question paper language">
+      <label><input type="radio" name="lng" value="en"><span><b>English</b><small>All questions in English</small></span></label>
+      <label class="te"><input type="radio" name="lng" value="te"><span><b>తెలుగు (Telugu)</b><small>ప్రశ్నలు, సమాధానాలు, వివరణలు తెలుగులో · English విభాగం ఆంగ్లంలోనే ఉంటుంది</small></span></label>
+    </div>
+    <p class="sub" style="margin-top:4px">You can switch any question between English and తెలుగు during the test with <b>View in</b> above the question.</p>
     <h4 class="sh">General instructions</h4>
     <ol class="ins">
       <li>The clock is set on the server-style timer at the top right. The test is submitted automatically when the time reaches zero.</li>
       <li>Click a question number in the palette to go to it directly. Use the section tabs to move between subjects.</li>
-      <li>Select an option and click <b>Save &amp; Next</b> to save your answer. <b>Clear Response</b> removes the selected option.</li>
+      <li>Select an option and click <b>Save &amp; Next</b> to save your answer. <b>Clear Response</b> removes the selected option. On the last question the button changes to <b>Submit Test</b>.</li>
       <li><b>Mark for Review &amp; Next</b> flags the question so you can come back to it. An answered question that is marked for review is still evaluated.</li>
       <li>If the page closes, your answers stay saved on this device and you can resume from the home screen.</li>
-      <li>After submitting you get your score, section-wise analysis and an explanation for every question.</li>
+      <li>After submitting you get your score, section-wise analysis and an explanation for every question — correct, wrong and not attempted — in the language you chose.</li>
     </ol>
     <h4 class="sh">Question palette</h4>
     <div class="leg big2">
@@ -303,7 +329,7 @@ ol.ins{padding-left:22px;margin:8px 0;color:var(--ink);font-size:14.5px}ol.ins l
     <div class="qpane">
       <div class="etop"><div class="ename"><b id="ename">Test</b><span id="esec"></span></div><div class="tabs" id="tabs" role="tablist" aria-label="Sections"></div></div>
       <div class="card qcard">
-        <div class="qhead"><b id="qno"></b><span class="qmeta"><span id="qsec"></span><span class="mk">Marks <em>+1</em> <em class="neg">−0.2</em></span></span></div>
+        <div class="qhead"><b id="qno"></b><span class="qmeta"><label class="vin" title="Question language"><span>View in</span> <select id="vin" aria-label="Question language"><option value="en">English</option><option value="te">తెలుగు</option></select></label><span id="qsec"></span><span class="mk">Marks <em>+1</em> <em class="neg">−0.2</em></span></span></div>
         <div id="qbody"></div>
         <div class="opts" id="opts" role="radiogroup"></div>
         <div class="exp hide" id="exp"></div>
@@ -519,7 +545,7 @@ function dash(){
   if(!user)return show("reg");
   const first=user.name.split(" ")[0];
   $("hi").textContent="Welcome, "+first;
-  $("hisub").textContent=`Mobile ${user.mobile}${user.district?" · "+user.district+" district":""} · question bank of ${BANK.length.toLocaleString("en-IN")} questions`;
+  $("hisub").textContent=`Mobile ${user.mobile}${user.district?" · "+user.district+" district":""} · question bank of ${BANK.length.toLocaleString("en-IN")} questions · English & తెలుగు`;
   const ed=new Date((CFG.examDate||"2026-12-20")+"T10:00:00+05:30"),days=Math.ceil((ed-Date.now())/864e5);
   $("countdown").innerHTML=days>0?`<b>${days}</b><span>day${days===1?"":"s"} to PC prelims</span>`:`<b>All the best</b><span>PC prelims</span>`;
   const fm=ATT.filter(a=>a.test==="full"),pc=a=>a.max?100*a.score/a.max:0,seenN=seenMap().size;
@@ -636,9 +662,28 @@ function openIntro(tid){
   let i=0;$("isecs").innerHTML=`<thead><tr><th>Subject</th><th class="n">Questions</th><th class="n">Q. numbers</th><th class="n">Fresh questions available</th></tr></thead><tbody>`+
    t.secs.map(([s,n])=>{const a=i+1;i+=n;return `<tr><td>${s}</td><td class="n">${n}</td><td class="n">${a}–${i}</td><td class="n">${freshLeft(s)}</td></tr>`}).join("")+"</tbody>";
   $("iok").checked=false;$("istart").disabled=true;
+  const lg=LS.get("pc_lang","en");document.querySelectorAll('#ilang input').forEach(r=>{r.checked=r.value===lg});if(lg==="te")loadTE().catch(()=>{});
   show("intro")}
+document.querySelectorAll('#ilang input').forEach(r=>r.onchange=()=>{LS.set("pc_lang",r.value);if(r.value==="te")loadTE().catch(()=>{})});
 $("iback").onclick=dash;$("iok").onchange=()=>{$("istart").disabled=!$("iok").checked};
-$("istart").onclick=()=>{if(!user)return show("reg");const old=LS.get(curKey(),null);if(old&&!old.done)markSeen(old.ids);T=newTest(pendingTid);LS.del(curKey());startExam()};
+$("istart").onclick=async()=>{if(!user)return show("reg");
+  const lang=(document.querySelector('#ilang input:checked')||{}).value||"en";
+  if(lang==="te"&&!TEQ){const b=$("istart"),t=b.textContent;b.disabled=true;b.textContent="Loading Telugu… / తెలుగు లోడ్ అవుతోంది…";
+    try{await loadTE()}catch(e){b.disabled=false;b.textContent=t;alert("Could not load the Telugu question paper. Check your connection, or choose English.");return}
+    b.textContent=t;b.disabled=false}
+  const old=LS.get(curKey(),null);if(old&&!old.done)markSeen(old.ids);T=newTest(pendingTid);T.lang=lang;LS.del(curKey());startExam()};
+
+/* ---------- Telugu ---------- */
+let TEQ=null,teP=null;
+function loadTE(){if(TEQ)return Promise.resolve(TEQ);teP=teP||fetch("bank_te.json").then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(b=>{TEQ=b.t;return TEQ}).catch(e=>{teP=null;throw e});return teP}
+const hasTe=q=>q.s!=="English";
+function V(q){const lang=(T&&T.lang)||"en";if(lang==="te"&&hasTe(q)&&TEQ&&TEQ[q.id]){const t=TEQ[q.id];return {q:t.q,o:t.o,w:t.w,te:true}}return {q:q.q,o:q.o,w:q.w,te:false}}
+const LBL={en:{ca:"Correct answer",ok:"Your answer is correct (+1)",wr:u=>`You chose (${u}) — wrong (−0.2)`,na:"Not attempted (0)",why:u=>`Why option (${u}) is wrong`,ex:"Explanation",nx:"No explanation is available for this question."},
+ te:{ca:"సరైన సమాధానం",ok:"మీ సమాధానం సరైనది (+1)",wr:u=>`మీరు (${u}) ఎంచుకున్నారు — తప్పు (−0.2)`,na:"ప్రయత్నించలేదు (0)",why:u=>`ఐచ్ఛికం (${u}) ఎందుకు తప్పు`,ex:"వివరణ",nx:"ఈ ప్రశ్నకు వివరణ అందుబాటులో లేదు."}};
+const clean=x=>String(x||"").replace(/^[✔⚡]\s*/,"");
+$("vin").onchange=()=>{const v=$("vin").value;LS.set("pc_lang",v);T.lang=v;
+  if(v==="te"&&!TEQ){$("vin").disabled=true;loadTE().then(()=>{$("vin").disabled=false;render()}).catch(()=>{$("vin").disabled=false;T.lang="en";alert("Could not load Telugu questions. Check your connection.");render()});return}
+  render()};
 
 /* ---------- exam ---------- */
 const QQ=i=>BYID[T.ids[i]];
@@ -646,6 +691,8 @@ function secOf(i){return T.secs.findIndex(s=>i>=s[1]&&i<=s[2])}
 function startExam(){
   if(!T.started)T.started=new Date().toISOString();
   T.review=false;reviewFilter="all";fromResult=false;
+  T.lang=T.lang||LS.get("pc_lang","en");
+  if(T.lang==="te"&&!TEQ)loadTE().then(()=>{if(CUR==="exam")render()}).catch(()=>{T.lang="en";if(CUR==="exam")render()});
   $("tm").textContent=fmt(T.left);show("exam");render();
   clearInterval(timer);timer=setInterval(tick,1000);saveT()}
 function tick(){if(!T||T.done||T.review)return;T.left--;$("tm").textContent=fmt(T.left);$("tm").classList.toggle("low",T.left<600);
@@ -661,20 +708,23 @@ function render(){
   const k=secOf(i),sec=T.secs[k];
   $("ename").textContent=T.name;$("esec").textContent=T.done?"Answer review":`Section: ${sec[0]}`;
   $("qno").textContent="Question No. "+(i+1);$("qsec").textContent=q.s;
-  $("qbody").innerHTML=q.q;
-  $("opts").innerHTML=q.o.map((o,j)=>{let c="opt";if(T.done){if(j===q.a)c+=" right";else if(T.ans[i]===j+1)c+=" wrong"}else if(T.ans[i]===j+1)c+=" sel";
+  const v=V(q),L=LBL[v.te?"te":"en"];
+  $("vin").value=v.te?"te":"en";$("vin").disabled=!hasTe(q);$("vin").title=hasTe(q)?"Question language":"The English section is in English only";
+  $("qbody").innerHTML=v.q;["qbody","opts","exp"].forEach(id=>$(id).classList.toggle("te",v.te));
+  $("opts").innerHTML=v.o.map((o,j)=>{let c="opt";if(T.done){if(j===q.a)c+=" right";else if(T.ans[i]===j+1)c+=" wrong"}else if(T.ans[i]===j+1)c+=" sel";
     return `<button type="button" role="radio" aria-checked="${T.ans[i]===j+1}" class="${c}" data-j="${j+1}"><span class="k">${j+1}</span><span>${o}</span></button>`}).join("");
   if(!T.done)$("opts").querySelectorAll(".opt").forEach(b=>b.onclick=()=>{T.ans[i]=+b.dataset.j;saveT();render()});
   $("exp").classList.toggle("hide",!T.done);
-  if(T.done){const u=T.ans[i],ok=u===q.a+1;
-    let h=`<p><b>Correct answer: (${q.a+1})</b> ${u?(ok?"— your answer is correct (+1).":"— you chose ("+u+"), −0.2."):"— not attempted (0)."}</p>`;
-    if(u&&!ok&&q.w&&q.w[u-1])h+=`<p><b>Why (${u}) is wrong:</b> ${q.w[u-1].replace(/^[✔⚡]\s*/,"")}</p>`;
-    if(q.w&&q.w[q.a])h+=`<p><b>Explanation:</b> ${q.w[q.a].replace(/^[✔⚡]\s*/,"")}</p>`;
+  if(T.done){const u=T.ans[i],ok=u===q.a+1,w=v.w||[];
+    let h=`<p class="ans"><b>${L.ca}: (${q.a+1})</b> <span class="ot">${v.o[q.a]}</span><br><span class="mut">${u?(ok?L.ok:L.wr(u)):L.na}</span></p>`;
+    h+=`<div class="exb"><b class="h">${L.ex}</b>${w[q.a]?clean(w[q.a]):L.nx}</div>`;
+    if(u&&!ok&&w[u-1])h+=`<div class="exb why"><b class="h">${L.why(u)}</b>${clean(w[u-1])}</div>`;
     $("exp").innerHTML=h}
   $("mark").classList.toggle("hide",T.done);$("clear").classList.toggle("hide",T.done);
   $("submit").classList.toggle("hide",T.done);$("rvback").classList.toggle("hide",!T.done);
   $("mark").textContent=T.rev[i]?"Unmark & Next":"Mark for Review & Next";
-  $("next").textContent=T.done?"Next":"Save & Next";
+  const last=i===N-1;$("next").textContent=T.done?"Next":last?"Submit Test":"Save & Next";$("next").disabled=T.done&&last;
+  $("mark").textContent=T.rev[i]?(last?"Unmark":"Unmark & Next"):(last?"Mark for Review":"Mark for Review & Next");
   $("prev").disabled=i===0;
   $("cav").textContent=(user.name[0]||"?").toUpperCase();$("cname").textContent=user.name;$("cmob").textContent="Mobile "+user.mobile.slice(0,2)+"••••••"+user.mobile.slice(-2);
   tabs();pal();saveT()}
@@ -702,7 +752,7 @@ function go(i){
     const idx=[...Array(N).keys()].filter(inFilter);if(!idx.length)return;
     if(!inFilter(i)){const fwd=i>=T.cur;i=fwd?(idx.find(x=>x>T.cur)??T.cur):([...idx].reverse().find(x=>x<T.cur)??T.cur)}}
   T.cur=i;render();if(innerWidth<900)window.scrollTo({top:0})}
-$("prev").onclick=()=>go(T.cur-1);$("next").onclick=()=>go(T.cur+1);
+$("prev").onclick=()=>go(T.cur-1);$("next").onclick=()=>{if(!T.done&&T.cur===T.ids.length-1){saveT();$("submit").click();return}go(T.cur+1)};
 $("clear").onclick=()=>{T.ans[T.cur]=0;render()};
 $("mark").onclick=()=>{T.rev[T.cur]=!T.rev[T.cur];if(T.cur<T.ids.length-1)go(T.cur+1);else render()};
 $("submit").onclick=()=>{
@@ -765,7 +815,8 @@ $("rhome").onclick=dash;
 function reviewPast(id){
   const a=ATT.find(x=>x.id===id);if(!a||!canReview(a))return;
   const ids=a.q.split(","),secs=[];ids.forEach((qid,i)=>{const s=BYID[qid].s,l=secs[secs.length-1];if(l&&l[0]===s)l[2]=i;else secs.push([s,i,i])});
-  T={tid:a.test,name:a.testName,ids,secs,ans:[...a.ans].map(Number),rev:[],vis:[],cur:0,done:true,review:true,attempt:a};
+  T={tid:a.test,name:a.testName,ids,secs,ans:[...a.ans].map(Number),rev:[],vis:[],cur:0,done:true,review:true,attempt:a,lang:LS.get("pc_lang","en")};
+  if(T.lang==="te")loadTE().catch(()=>{});
   result(a);$("rsync").innerHTML="";}
 
 /* ---------- boot ---------- */
@@ -808,6 +859,7 @@ async function boot(){
   if(user&&user.mobile&&user.name){await enter();route()}else show("reg");
 }
 window.addEventListener("online",()=>{if(user)syncPending()});
+if(location.hostname==="localhost")window.__pc={get T(){return T},go,V,BYID,saveT};
 if("serviceWorker" in navigator)navigator.serviceWorker.register("sw.js").catch(()=>{});
 boot();
 })();
